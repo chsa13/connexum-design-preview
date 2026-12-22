@@ -1,0 +1,2148 @@
+<!doctype html>
+<html lang="ru">
+  <head><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'; base-uri 'none'">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Connexum — единая платформа лучевой диагностики</title>
+    <style>:root {
+  --ink: #132f40;
+  --blue: #103c50;
+  --teal: #00777c;
+  --muted: #496171;
+  --line: 1px solid #c5d5db;
+  --soft: #eff7fa;
+  --pad: max(5vw, (100vw - 1500px)/2);
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body,
+h1,
+h2,
+h3,
+p,
+figure,
+fieldset {
+  margin: 0;
+}
+body {
+  color: var(--ink);
+  font:
+    16px/1.53 Arial,
+    sans-serif;
+  background: #fcfdfc;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+fieldset {
+  background: none;
+  border: none;
+  padding: 0;
+  min-width: 0;
+}
+button,
+a,
+summary,
+label:has([type="checkbox"]) {
+  cursor: pointer;
+}
+a {
+  color: var(--teal);
+  text-decoration: none;
+  font-weight: 600;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:focus-visible,
+fieldset input:focus-visible + span {
+  outline: 3px solid #cd4015;
+  outline-offset: 3px;
+}
+p,
+li {
+  color: var(--muted);
+  max-width: 71ch;
+}
+p + p,
+li + li {
+  margin-top: 12px;
+}
+ul {
+  padding-left: 20px;
+}
+li::marker {
+  color: var(--teal);
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 16px 21px;
+  background: var(--teal);
+  color: white;
+  border-radius: 5px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: transform 0.25s;
+}
+.cta:after {
+  content: "↗";
+  font: 20px/1 Arial;
+}
+.cta:hover {
+  background: #005e63;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+header,
+footer {
+  background: var(--blue);
+  color: white;
+  padding: 0 var(--pad);
+  font-size: 14px;
+}
+header {
+  height: 80px;
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+header img,
+footer img {
+  display: block;
+}
+header a,
+footer a,
+footer p {
+  color: inherit;
+  font-weight: 400;
+}
+header .cta,
+footer .cta {
+  font-size: 14px;
+  background: #d1f6ef;
+  color: var(--blue);
+  padding: 12px 16px;
+  gap: 12px;
+  font-weight: bold;
+}
+header [href^="tel"] {
+  font-size: 16px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+nav,
+.drop,
+.drop button {
+  display: flex;
+  align-items: center;
+}
+nav {
+  gap: 1.55vw;
+}
+.drop {
+  position: relative;
+}
+.drop button {
+  height: 44px;
+}
+.drop button:after {
+  content: "";
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  width: 6px;
+  height: 6px;
+  margin: -4px 3px 0 9px;
+  transform: rotate(45deg);
+}
+.drop button[aria-expanded="true"]:after {
+  transform: rotate(225deg);
+  margin-top: 4px;
+}
+.drop div {
+  position: absolute;
+  top: 100%;
+  left: -20px;
+  background: white;
+  color: var(--ink);
+  border: var(--line);
+  padding: 10px;
+  width: 300px;
+  box-shadow: 0 14px 32px #1233;
+}
+.drop div a {
+  display: block;
+  padding: 10px;
+}
+.drop a:hover {
+  background-color: #00777c15;
+}
+#burger {
+  display: none;
+}
+section {
+  padding: clamp(64px, 7vw, 125px) var(--pad);
+  border-bottom: var(--line);
+}
+.hero {
+  padding-block: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: calc(100svh - 80px);
+}
+.eyebrow,
+.index,
+.case small {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--teal);
+  font-weight: bold;
+}
+.eyebrow {
+  padding: 20px 0 12px;
+  border-bottom: var(--line);
+}
+.eyebrow span:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--teal);
+  margin-right: 12px;
+}
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+}
+h1 {
+  font-size: clamp(72px, 6.7vw, 115px);
+  letter-spacing: -0.048em;
+  line-height: 0.96;
+  margin: 20px 0 26px;
+}
+em {
+  color: var(--teal);
+  font-style: normal;
+}
+h1 small {
+  display: inline-block;
+  font-size: 0.315em;
+  line-height: 1.12;
+  letter-spacing: -0.033em;
+  margin-left: 0.75em;
+}
+.spread {
+  display: grid;
+  grid-template-columns: 37% 59%;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.spread p {
+  font-size: clamp(16px, 1.22vw, 21px);
+  line-height: 1.48;
+  margin-bottom: 25px;
+}
+.spread a:last-child {
+  display: block;
+  font-size: 14px;
+  margin-top: 16px;
+}
+.spread a:last-child:after {
+  content: " ↗";
+}
+.cover {
+  position: relative;
+  aspect-ratio: 2.27;
+  container-type: inline-size;
+}
+.cover > .desk,
+.cover > .viewer,
+.screen {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.cover > .desk {
+  width: 78%;
+  height: 90%;
+  top: 0;
+  left: 0;
+  font-size: 1.54cqw;
+}
+.cover .study {
+  grid-template-columns: 10% 10% 23% 18% 1fr;
+}
+.cover .slice .scan {
+  padding: 3%;
+}
+.cover > .viewer {
+  bottom: 0;
+  right: 0;
+  width: 54%;
+  height: 96%;
+  font-size: 1.52cqw;
+  box-shadow: 0 10px 24px #103c5029;
+}
+.facts,
+.case,
+footer {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.facts {
+  border-top: var(--line);
+  padding: 18px 0 16px;
+}
+.facts article {
+  padding: 0 1.65vw;
+  border-left: var(--line);
+}
+.facts article:first-child {
+  padding-left: 0;
+  border: 0;
+}
+.facts article:last-child {
+  padding-right: 0;
+}
+.facts strong {
+  display: block;
+  font-size: 16px;
+  letter-spacing: -0.025em;
+  margin: 8px 0 5px;
+}
+.facts p {
+  font-size: 14px;
+  line-height: 1.4;
+}
+[data-icon] {
+  display: block;
+  color: var(--teal);
+  width: 29px;
+  line-height: 0;
+}
+.split,
+.wide,
+#registry {
+  display: grid;
+  grid-template-columns: 39% 54%;
+  justify-content: space-between;
+}
+.split > *,
+.wide > * {
+  min-width: 0;
+}
+.lead {
+  position: sticky;
+  align-self: start;
+  top: 8vh;
+}
+.index {
+  justify-content: start;
+  gap: 26px;
+  margin-bottom: 38px;
+}
+.index b,
+#registry b {
+  font-size: clamp(68px, 7vw, 120px);
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.07em;
+}
+h2 {
+  font-size: clamp(36px, 3.55vw, 64px);
+  margin-bottom: 26px;
+}
+h3 {
+  font-size: clamp(25px, 2.1vw, 38px);
+  letter-spacing: -0.035em;
+  margin-bottom: 16px;
+  line-height: 1.12;
+}
+.lead p,
+.wide p,
+#demo-form p {
+  font-size: 18px;
+}
+.split article,
+.case,
+details,
+.metric,
+aside {
+  border-top: var(--line);
+  padding: 28px 0;
+}
+#solutions article i {
+  float: right;
+  width: 40px;
+  margin-left: 20px;
+}
+summary {
+  list-style: none;
+  color: var(--blue);
+  font-weight: bold;
+}
+summary:after {
+  content: "+";
+  float: right;
+  color: var(--teal);
+}
+details[open] summary:after {
+  content: "−";
+}
+details {
+  padding: 18px 0;
+}
+details p,
+article details,
+#quote,
+#demo-form p {
+  margin-top: 20px;
+}
+#product,
+#cost,
+#demo-form {
+  background: var(--soft);
+}
+.stage {
+  position: relative;
+  aspect-ratio: 16/9;
+  container-type: inline-size;
+}
+.screen {
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.55s;
+  font-size: 2cqw;
+  pointer-events: none;
+}
+.current {
+  opacity: 1;
+}
+.rail,
+.switch {
+  display: flex;
+  position: relative;
+  margin: 12px 0 28px;
+}
+.rail button,
+.switch button {
+  flex: 1;
+  padding: 13px 0;
+  z-index: 1;
+}
+.rail {
+  border-bottom: var(--line);
+}
+.rail:after,
+.switch:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  height: 3px;
+  background: var(--teal);
+  width: 20%;
+  transform: translateX(calc(var(--pos, 0) * 100%));
+  transition: transform 0.4s;
+}
+.rail [aria-pressed="true"] {
+  color: var(--teal);
+  font-weight: bold;
+}
+aside {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 32px;
+  font-size: 21px;
+  align-items: center;
+}
+small {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+.flow {
+  width: 100%;
+  display: block;
+  margin-bottom: 28px;
+}
+.switch {
+  background: #ddebee;
+  --pos: 1;
+  border-radius: 6px;
+}
+.switch:after {
+  width: 50%;
+  height: 100%;
+  border-radius: 6px;
+}
+.switch button[aria-pressed="true"] {
+  color: white;
+}
+.metric {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  align-items: center;
+  color: var(--muted);
+}
+.metric b {
+  color: var(--blue);
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+#quote {
+  display: inline-block;
+}
+.wide {
+  align-items: center;
+}
+.case {
+  gap: 28px;
+}
+.case small {
+  margin-bottom: 12px;
+}
+.case div:first-child {
+  font-size: 22px;
+  line-height: 1.2;
+}
+.people {
+  display: flex;
+  justify-content: space-between;
+  gap: 22px;
+  margin: 32px 0 65px;
+}
+.people div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.people i {
+  flex: none;
+}
+#registry {
+  background: var(--blue);
+  padding: 4vw;
+  color: white;
+}
+#registry b {
+  display: block;
+  margin: 20px 0;
+  color: #83e5dc;
+}
+#registry :is(p, small) {
+  color: #e2eef2;
+}
+#registry a {
+  display: block;
+  margin-top: 24px;
+  color: #83e5dc;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+label,
+legend {
+  font-size: 15px;
+}
+.fields label {
+  min-width: 0;
+}
+input:not([type="checkbox"]),
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 13px;
+  border: 1px solid #78939f;
+  border-radius: 4px;
+  font-size: 16px;
+}
+textarea {
+  min-height: 104px;
+  resize: vertical;
+}
+fieldset {
+  margin: 24px 0;
+}
+fieldset input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+fieldset span {
+  display: inline-block;
+  padding: 8px 13px;
+  border: 1px solid #78939f;
+  border-radius: 24px;
+  margin: 8px 6px 0 0;
+  font-size: 14px;
+}
+fieldset input:checked + span {
+  background: var(--teal);
+  color: white;
+}
+.consent {
+  display: flex;
+  gap: 10px;
+  align-items: start;
+  margin: 21px 0;
+}
+.consent input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--teal);
+  flex: none;
+}
+form small,
+#success small {
+  margin-top: 16px;
+}
+footer {
+  padding-block: 60px;
+  gap: 35px;
+}
+footer > div {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  flex-direction: column;
+}
+.legal {
+  border-top: 1px solid #65808c;
+  padding-top: 24px;
+  grid-column: 1/-1;
+  color: #dae6ea;
+}
+/* Обезличенные экраны продукта */
+.screen,
+.desk {
+  border: var(--line);
+  background: #fff;
+}
+.bar,
+.tools,
+.filters,
+.study {
+  display: flex;
+  align-items: center;
+  padding: 0 1.2em;
+  height: 3.2em;
+  gap: 1em;
+}
+.bar {
+  background: #185b7b;
+  color: white;
+}
+.bar img {
+  width: 7em;
+}
+.bar span,
+.tools span {
+  margin-left: auto;
+}
+.filters {
+  color: #405c6a;
+  background: #eef5f8;
+}
+.study {
+  display: grid;
+  grid-template-columns: 11% 11% 28% 22% 1fr;
+  border-top: 1px solid #dfe9ed;
+  gap: 1%;
+}
+.screen .study {
+  height: 2.68em;
+}
+.study:nth-child(3) {
+  height: 2.5em;
+  color: #526977;
+}
+.study:nth-child(4) {
+  background: #e2f5f4;
+}
+.study span:nth-child(4) {
+  color: var(--teal);
+}
+.study:nth-child(4) span:nth-child(4) {
+  color: #ae3d20;
+}
+.viewer {
+  background: #070c11;
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+.tools {
+  background: #1b2b37;
+  gap: 0.85em;
+}
+.tools svg {
+  width: 1.35em;
+}
+.tools b,
+.tools span {
+  color: #7aeee3;
+}
+.slice {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.scan {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.slice .scan {
+  position: absolute;
+}
+.slice span {
+  background: #070c11bb;
+  position: absolute;
+  font: 0.9em/1.35 monospace;
+  color: #c6d6de;
+  left: 3%;
+  top: 5%;
+}
+.slice span:nth-of-type(2) {
+  top: 50%;
+}
+.slice span:nth-of-type(3) {
+  top: auto;
+  bottom: 5%;
+}
+.slice span:nth-of-type(4) {
+  left: auto;
+  right: 3%;
+  top: auto;
+  bottom: 5%;
+  text-align: right;
+}
+.slice span:nth-of-type(5) {
+  left: 69%;
+  top: 28%;
+  color: #67fff6;
+  background: #071317c9;
+  padding: 0.16em 0.4em;
+}
+.slice span:nth-of-type(5):before {
+  content: "";
+  position: absolute;
+  top: 125%;
+  right: 97%;
+  width: 4em;
+  height: 0.6em;
+  border-inline: 2px solid;
+  background: linear-gradient(currentColor, currentColor) center/100% 1px
+    no-repeat;
+  transform: rotate(-35deg);
+}
+.mock {
+  display: grid;
+  grid-template-columns: 38% 62%;
+  height: calc(100% - 3.2em);
+  line-height: 2;
+}
+.mock > div {
+  padding: 1.2em;
+}
+.mock > div:first-child {
+  background: #eaf3f7;
+}
+.mock strong {
+  display: block;
+  color: var(--teal);
+}
+.mock .scan {
+  width: 11em;
+  height: 8em;
+  background: #070c11;
+}
+.patient .scan {
+  width: 100%;
+  height: 15em;
+}
+mark {
+  background: #d3f0ef;
+  padding: 0.3em;
+}
+.chart {
+  height: 15em;
+  display: flex;
+  gap: 0.6em;
+  align-items: end;
+  border-bottom: var(--line);
+}
+.chart i {
+  flex: 1;
+  background: #00777c;
+}
+.qr {
+  width: 10em;
+  height: 10em;
+  margin: 2em auto;
+  display: grid;
+  place-items: center;
+  outline: 1em dashed var(--blue);
+  background: repeating-conic-gradient(#103c50 0 25%, white 0 50%) 0/1em 1em;
+  color: white;
+  text-shadow: 0 0 4px black;
+}
+@media (max-width: 1300px) {
+  header {
+    font-size: 13px;
+    padding: 0 3vw;
+  }
+  nav {
+    gap: 1vw;
+  }
+  header img {
+    width: 125px;
+  }
+}
+@media (max-width: 1150px) {
+  header {
+    padding: 0 var(--pad);
+  }
+  #burger {
+    display: block;
+    order: 4;
+    border: 1px solid #9db8c6;
+    border-radius: 4px;
+    padding: 10px 14px;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    background: white;
+    color: var(--ink);
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 16px var(--pad);
+    max-height: min(68svh, calc(100svh - 120px));
+    overflow: auto;
+    border-bottom: var(--line);
+    font-size: 17px;
+  }
+  nav.open {
+    display: block;
+  }
+  nav > a,
+  .drop {
+    display: flex;
+    min-height: 50px;
+    align-items: center;
+    border-bottom: var(--line);
+  }
+  .drop {
+    flex-wrap: wrap;
+  }
+  .drop button {
+    flex: 1;
+    justify-content: space-between;
+  }
+  .drop a + button {
+    justify-content: end;
+  }
+  .drop div {
+    position: static;
+    width: 100%;
+    box-shadow: none;
+    background: var(--soft);
+    border: 0;
+    font-size: 15px;
+  }
+  header [href^="tel"] {
+    margin-left: auto;
+  }
+  .spread {
+    grid-template-columns: 39% 58%;
+  }
+  .facts,
+  footer {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 24px;
+  }
+  .facts article:nth-child(odd) {
+    padding-left: 0;
+    border: 0;
+  }
+  h1 {
+    font-size: 7vw;
+  }
+  .split,
+  .wide {
+    grid-template-columns: 36% 58%;
+  }
+  .case {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  .split,
+  .wide,
+  #registry,
+  .spread {
+    display: block;
+  }
+  .lead {
+    position: static;
+    margin-bottom: 24px;
+  }
+  .cover {
+    margin-top: 30px;
+  }
+  .hero {
+    min-height: 0;
+  }
+  .spread a:last-child {
+    display: inline-block;
+    margin-left: 20px;
+  }
+  .people {
+    flex-direction: column;
+  }
+  .eyebrow {
+    font-size: 10px;
+  }
+  .index {
+    margin-bottom: 20px;
+  }
+}
+@media (max-width: 700px) {
+  header {
+    height: 65px;
+    gap: 10px;
+  }
+  header .cta {
+    display: none;
+  }
+  header [href^="tel"] {
+    font-size: 14px;
+  }
+  header img {
+    width: 112px;
+  }
+  #burger {
+    padding: 9px 11px;
+  }
+  nav.open ~ .cta {
+    display: flex;
+    position: absolute;
+    top: calc(100% + min(68svh, calc(100svh - 120px)));
+    left: 0;
+    width: 100%;
+  }
+  nav.open {
+    height: min(68svh, calc(100svh - 120px));
+  }
+  .eyebrow {
+    display: block;
+    padding: 18px 0 12px;
+    font-size: 10px;
+    letter-spacing: 0.045em;
+  }
+  .eyebrow a {
+    display: block;
+    margin: 4px 0 0 20px;
+  }
+  .eyebrow span:before {
+    margin-right: 8px;
+  }
+  h1 {
+    font-size: 9.55vw;
+    line-height: 1.04;
+    margin: 20px 0 16px;
+  }
+  h1 small {
+    display: block;
+    font-size: 5.1vw;
+    margin: 10px 0 0;
+  }
+  h1 small br {
+    display: none;
+  }
+  .spread p {
+    font-size: 15px;
+    margin-bottom: 18px;
+  }
+  .spread .cta,
+  form .cta {
+    width: 100%;
+  }
+  .spread a:last-child {
+    margin: 14px 0 0;
+    display: block;
+    text-align: center;
+  }
+  .cover {
+    aspect-ratio: 1.59;
+    margin-top: 24px;
+  }
+  .cover > .desk {
+    width: 100%;
+    height: 75%;
+    font-size: 2.1cqw;
+  }
+  .cover > .viewer {
+    width: 74%;
+    height: 85%;
+    font-size: 2.1cqw;
+  }
+  .facts,
+  footer,
+  .fields,
+  .case {
+    grid-template-columns: 1fr;
+  }
+  .facts article {
+    border: none;
+    padding: 0 0 0 0;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+  }
+  .facts strong {
+    margin: 0 0 4px;
+  }
+  .facts p {
+    grid-column: 2;
+  }
+  h2 {
+    font-size: clamp(29px, 8.7vw, 42px);
+  }
+  aside {
+    align-items: start;
+    flex-direction: column;
+  }
+  .lead p,
+  .wide p,
+  #demo-form p {
+    font-size: 16px;
+  }
+  .metric {
+    display: block;
+    font-size: 14px;
+    padding: 16px 0;
+  }
+  .metric b {
+    display: block;
+    margin-top: 4px;
+    font-size: 18px;
+    min-height: 2.5em;
+  }
+  .switch button {
+    font-size: 14px;
+  }
+  #registry {
+    padding: 25px 20px;
+  }
+  #registry b {
+    font-size: 15vw;
+  }
+}
+@media (max-width: 360px) {
+  header img {
+    width: 90px;
+  }
+  header [href^="tel"] {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  *,
+  *:after {
+    transition: none !important;
+  }
+}
+.screen.viewer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr;
+}
+.screen .tools {
+  grid-column: span 2;
+}
+.screen .slice + .slice {
+  border-left: 1px solid #526977;
+}
+.screen .slice + .slice .scan {
+  filter: contrast(1.35) brightness(1.15);
+}
+.screen .slice span:nth-of-type(4) {
+  top: auto;
+  bottom: 5%;
+  left: auto;
+  right: 3%;
+}
+.screen .slice span:nth-of-type(4):before {
+  content: none;
+}
+.screen .slice span:nth-of-type(5) {
+  top: 33%;
+}
+.rail span {
+  display: block;
+  font-size: clamp(11px, 1vw, 15px);
+}
+.rail button:hover,
+summary:hover {
+  color: var(--teal);
+}
+@media (max-width: 700px) {
+  .cover .filters {
+    white-space: nowrap;
+  }
+  .rail span {
+    font-size: 10px;
+  }
+}
+</style>
+    
+  </head>
+  <body>
+    <header>
+      <a href="https://connexum.ru/"
+        ><img
+          src="data:image/png;base64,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"
+          width="146"
+          alt="Connexum" /></a
+      ><button id="burger" aria-expanded="false" aria-controls="nav">
+        Меню
+      </button>
+      <nav id="nav">
+        <div class="drop">
+          <button aria-expanded="false" aria-label="Решения">Решения</button>
+          <div hidden>
+            <a href="https://connexum.ru/resheniya/kliniki">Для клиник и ДЦ</a
+            ><a href="https://connexum.ru/resheniya/seti-i-regiony">Для сетей клиник и регионов</a
+            ><a href="https://connexum.ru/resheniya/teleradiologiya">Для телерадиологии и ЦДО</a>
+          </div>
+        </div>
+        <div class="drop">
+          <a href="https://connexum.ru/o-produkte">Продукт</a
+          ><button aria-expanded="false" aria-label="Продукт"></button>
+          <div hidden>
+            <a href="https://connexum.ru/o-produkte">Обзор платформы</a
+            ><a href="https://connexum.ru/o-produkte/cami-i-sistemy-hraneniya-dannyh"
+              >ЦАМИ и хранение данных</a
+            ><a href="https://connexum.ru/o-produkte/lokalnyj-pacs">Локальный PACS</a
+            ><a
+              href="https://connexum.ru/o-produkte/radiologicheskaya-informacionnaya-sistema-otdeleniya"
+              >РИС отделения</a
+            ><a href="https://connexum.ru/o-produkte/sredstva-vizualizacii"
+              >Просмотрщик PRO и визуализация</a
+            ><a href="https://connexum.ru/o-produkte/kabinet-pacienta">Кабинет пациента</a
+            ><a href="https://connexum.ru/o-produkte/business-intelligence"
+              >Статистика и отчётность</a
+            ><a href="https://connexum.ru/o-produkte/kontrol-kachestva"
+              >Контроль качества и аудит</a
+            >
+          </div>
+        </div>
+        <a href="https://connexum.ru/integracii">Интеграции</a
+        ><a href="https://connexum.ru/razreshitelnye-dokumenty">Документы и стоимость</a>
+        <div class="drop">
+          <button aria-expanded="false" aria-label="О компании">
+            О компании
+          </button>
+          <div hidden>
+            <a href="https://connexum.ru/primery-proektov">Кейсы и внедрения</a
+            ><a href="https://connexum.ru/komanda">Команда</a
+            ><a href="https://connexum.ru/nauchnye-stati">Публикации и новости</a>
+          </div>
+        </div>
+        <a href="https://connexum.ru/kontakty">Контакты</a>
+      </nav>
+      <a href="tel:+78001012243">8 800 101 22 43</a
+      ><a class="cta" href="#demo-form">Запросить демонстрацию</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="eyebrow">
+          <span>Отечественная платформа для лучевой диагностики</span
+          ><a href="#registry">Реестр российского ПО № 24757 ↘</a>
+        </div>
+        <h1>
+          Единая платформа<br /><em>лучевой диагностики</em>
+          <small
+            >— от клиники до<br />
+            регионального ЦАМИ</small
+          >
+        </h1>
+        <div class="spread">
+          <div>
+            <p>
+              Connexum объединяет хранение и просмотр снимков, радиологическую
+              информационную систему (РИС), телерадиологию и личный кабинет
+              пациента в одном веб-интерфейсе. Работает с любым диагностическим
+              оборудованием и МИС, разворачивается на Astra Linux, Linux и
+              Windows — без дорогих рабочих станций и привязки к одному
+              производителю.
+            </p>
+            <a class="cta" href="#demo-form">Запросить демонстрацию</a
+            ><a href="https://connexum.ru/razreshitelnye-dokumenty">Документы и реестр ПО</a>
+          </div>
+          <figure
+            class="cover"
+            aria-label="Explorer и Просмотрщик PRO, демонстрационное исследование КТ"
+          >
+            <div class="desk"></div>
+            <div class="viewer"></div>
+          </figure>
+        </div>
+        <div class="facts">
+          <article>
+            <i data-icon="0"></i><strong>Реестр российского ПО № 24757 </strong>
+            <p>
+              Включена 15.11.2024 (класс 12.21), 6 свидетельств ЭВМ и ТУ —
+              готова к требованиям импортозамещения и закупок.
+            </p>
+          </article>
+          <article>
+            <i data-icon="1"></i
+            ><strong>Vendor-Free и отечественные ОС </strong>
+            <p>
+              Любое DICOM-оборудование и сторонние PACS; серверная работа на
+              Astra Linux, Ubuntu и Windows.
+            </p>
+          </article>
+          <article>
+            <i data-icon="2"></i><strong>Интеграция с МИС и ЕГИСЗ </strong>
+            <p>
+              Готовые коннекторы к 6 ведущим МИС, передача данных в РЭМИ и
+              отправка СЭМД 224 в федеральный РЭМД.
+            </p>
+          </article>
+          <article>
+            <i data-icon="3"></i><strong>Промышленная эксплуатация </strong>
+            <p>
+              Внедрения в частных клиниках, диагностических центрах и
+              региональных контурах
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="split" id="solutions">
+        <div class="lead">
+          <div class="index"><b>01</b>Решения</div>
+          <h2>Одно решение под масштаб и задачи вашей организации</h2>
+          <p>
+            Платформа одинаково уверенно работает в одном кабинете КТ/МРТ и в
+            распределённой сети из десятков медицинских организаций. Вы можете
+            начать с локального контура и масштабироваться без замены ПО и
+            переноса архива.
+          </p>
+        </div>
+        <div>
+          <article>
+            <i data-icon="4"></i>
+            <h3>Для клиники и диагностического центра</h3>
+            <p>
+              Полный цифровой цикл отделения лучевой диагностики «под ключ» — от
+              расписания и автоматической передачи данных на аппарат до
+              подписанного протокола и QR-ссылки пациенту без печати дисков и
+              плёнки.
+            </p>
+            <details>
+              <summary>Ключевые возможности</summary>
+              <ul>
+                <li>
+                  Локальный PACS, полная РИС по приказу Минздрава № 560н и
+                  браузерный Просмотрщик PRO на обычных ПК.
+                </li>
+                <li>
+                  Личный кабинет пациента: выдача по QR-коду с пин-кодом и
+                  автоотправка ссылки на e-mail.
+                </li>
+                <li>
+                  Готовая интеграция с МИС клиники и передача СЭМД 224 в
+                  федеральный РЭМД.
+                </li>
+                <li>
+                  Безопасное подключение удалённых врачей-рентгенологов на
+                  вечерние смены и сложные исследования.
+                </li>
+              </ul>
+            </details>
+            <a href="https://connexum.ru/resheniya/kliniki">Подробнее для клиники →</a>
+          </article>
+          <article>
+            <i data-icon="5"></i>
+            <h3>Для сети клиник и региона (ЦАМИ)</h3>
+            <p>
+              Единый цифровой контур диагностики поверх существующего парка
+              аппаратов и локальных архивов — в схеме центрального ЦАМИ,
+              гибридного хранения или распределённого хаба без затрат на
+              избыточный ЦОД.
+            </p>
+            <details>
+              <summary>Ключевые возможности</summary>
+              <ul>
+                <li>
+                  Гибкая топология сети: локальные серверы, хаб без дублирования
+                  снимков в центре, концентратор и центральный архив с S3.
+                </li>
+                <li>
+                  Централизованный мониторинг серверов сети: диски, нагрузка,
+                  пользователи, сроки лицензий и SSL-сертификатов.
+                </li>
+                <li>
+                  Единый клинический аудит, скрининг рака лёгких (Lung-RADS) и
+                  управленческая отчётность (формы № 039-5/у и № 30).
+                </li>
+                <li>
+                  Готовые интеграции с региональными МИС, РЭМИ и РЭМД ЕГИСЗ.
+                </li>
+              </ul>
+            </details>
+            <a href="https://connexum.ru/resheniya/seti-i-regiony"
+              >Подробнее для сети и региона →</a
+            >
+          </article>
+          <article>
+            <i data-icon="6"></i>
+            <h3>Для телерадиологии и ЦДО</h3>
+            <p>
+              Управляемый поток удалённых описаний из подключённых клиник в
+              одном окне — с контролем сроков, строгим разграничением доступа и
+              автоматическим возвратом подписанного протокола клинике-заказчику.
+            </p>
+            <details>
+              <summary>Ключевые возможности</summary>
+              <ul>
+                <li>
+                  Быстрый просмотр серий в браузерном Просмотрщике PRO из любой
+                  точки без установки тяжёлых программ.
+                </li>
+                <li>
+                  Назначение исследований по специализациям, контроль срочности
+                  (SLA) и видимость только назначенных клиник.
+                </li>
+                <li>
+                  Встроенный чат по каждому исследованию, второе мнение и
+                  консультация с двумя подписями.
+                </li>
+                <li>
+                  Раздельный учёт услуг съёмки и услуг описания для прозрачных
+                  расчётов с врачами и клиниками-партнёрами.
+                </li>
+              </ul>
+            </details>
+            <a href="https://connexum.ru/resheniya/teleradiologiya"
+              >Подробнее о телерадиологии →</a
+            >
+          </article>
+        </div>
+      </section>
+      <section class="split" id="product">
+        <div class="lead">
+          <div class="index"><b>02</b>Продукт</div>
+          <h2>
+            Все инструменты отделения лучевой диагностики в одном окне браузера
+          </h2>
+          <p>
+            Регистраторы, лаборанты, врачи-рентгенологи, заведующие и
+            администраторы работают в едином современном веб-интерфейсе Connexum
+            — со светлой и тёмной темой оформления, умным поиском и встроенной
+            справкой.
+          </p>
+        </div>
+        <div>
+          <div class="stage">
+            <div class="screen desk" aria-hidden="true"></div>
+            <div class="screen viewer" aria-hidden="true"></div>
+            <div class="screen editor" aria-hidden="true"></div>
+            <div class="screen stats" aria-hidden="true"></div>
+            <div class="screen patient" aria-hidden="true"></div>
+          </div>
+          <div class="rail" role="group" aria-label="Модули продукта">
+            <button aria-pressed="true">01<span>Список</span></button
+            ><button aria-pressed="false">02<span>Просмотр</span></button
+            ><button aria-pressed="false">03<span>Протокол</span></button
+            ><button aria-pressed="false">04<span>Аудит</span></button
+            ><button aria-pressed="false">05<span>Кабинет</span></button>
+          </div>
+          <div aria-live="polite">
+            <div class="caption">
+              <h3>Единый рабочий список и полная РИС (приказ № 560н)</h3>
+              <p>
+                Полный цикл управления диагностикой в отделении: регистратура,
+                расписание кабинетов и персонала, автоматическая передача данных
+                пациента на аппарат по Modality Worklist (исключает ручной ввод
+                и ошибки в ФИО). Гибкие фильтры с сохранением наборов колонок,
+                цветовая подсветка срочности, автоматический учёт и калькуляторы
+                лучевой нагрузки, специализированные процессы маммографии
+                (BI-RADS) и скрининга рака лёгких (Lung-RADS).
+              </p>
+            </div>
+            <div class="caption" hidden>
+              <h3>Браузерный Просмотрщик PRO и визуализация</h3>
+              <p>
+                Профессиональная диагностика прямо в браузере на Windows, Linux
+                и macOS без установки программ на компьютер врача.
+                Мультипланарная реконструкция (MPR), проекции MIP, MinIP и AVG,
+                синхронизация серий и опорные линии, точные измерения и
+                ацетабулярный индекс, одновременное сравнение до 15 исследований
+                в динамике и перенос ключевых кадров в протокол одной кнопкой.
+                Дополнительно доступны базовый просмотр (включая цифровую
+                микроскопию WSI), OHIF, VolView 3D и выгрузка во внешние станции
+                (Weasis).
+              </p>
+            </div>
+            <div class="caption" hidden>
+              <h3>Редактор протоколов, умные макросы, ЭЦП и встроенный чат</h3>
+              <p>
+                Структурированное оформление протоколов по приказу № 560н с
+                настраиваемыми умными макросами (переменные и выпадающие списки
+                внутри текста), голосовым вводом, редактором шаблонов печати,
+                подписанием электронной цифровой подписью (ЭЦП) и автоматическим
+                формированием структурированного отчёта DICOM SR. В карточке
+                каждого исследования доступен встроенный чат для обсуждения
+                сложных случаев с коллегами, запрос консультации с двумя
+                подписями и прямой чат с техподдержкой разработчика.
+              </p>
+            </div>
+            <div class="caption" hidden>
+              <h3>Клинический аудит, аналитика и регламентная отчётность</h3>
+              <p>
+                Инструменты управляемого качества и прозрачной статистики для
+                заведующего отделением, главного врача и руководства сети.
+                Встроенный клинический аудит качества съёмки лаборантов и
+                протоколов врачей, поддержка двойного чтения и наставничества,
+                контроль соблюдения сроков описаний. Конструктор отчётов
+                формирует управленческие срезы (включая статусы РЭМД/РЭМИ и
+                Lung-RADS) и готовые данные для регламентных форм Минздрава — №
+                039-5/у, № 30 (табл. 5100, 5113, 5114) и журнала № 050/у.
+              </p>
+            </div>
+            <div class="caption" hidden>
+              <h3>Личный кабинет пациента и безбумажная выдача результатов</h3>
+              <p>
+                Пациент получает протокол и доступ к снимкам сразу после
+                подписания описания — на бланке с QR-кодом и пин-кодом или по
+                автоматическому письму на электронную почту (система отслеживает
+                фактическую доставку писем). Открыть исследование и просмотреть
+                снимки можно в браузере со смартфона или компьютера без
+                установки приложений. При необходимости остаётся возможность
+                выгрузить ISO-образ диска.
+              </p>
+            </div>
+          </div>
+          <aside>
+            Обзор системы · 90 секунд <small>Видео готовится</small>
+          </aside>
+        </div>
+      </section>
+      <section class="split" id="integration">
+        <div class="lead">
+          <div class="index"><b>03</b>Интеграции</div>
+          <h2>
+            Открытая архитектура: встраивается в ваше оборудование, МИС и ЕГИСЗ
+          </h2>
+          <p>
+            Connexum работает по принципу Vendor-Free и снимает зависимость от
+            зарубежных вендоров — все ключевые интеграции и средства управления
+            сетью уже входят в платформу.
+          </p>
+        </div>
+        <div>
+          <img
+            class="flow"
+            src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgMjkwIj4KPHN0eWxlPnRleHR7Zm9udDoyMHB4IEFyaWFsO2ZpbGw6IzEwM2M1MDt0ZXh0LWFuY2hvcjptaWRkbGV9LnB1bHNle3N0cm9rZS1kYXNoYXJyYXk6MTAgMTYwO2FuaW1hdGlvbjpmbG93IDNzIGxpbmVhciBpbmZpbml0ZX1Aa2V5ZnJhbWVzIGZsb3d7dG97c3Ryb2tlLWRhc2hvZmZzZXQ6LTE3MH19QG1lZGlhKHByZWZlcnMtcmVkdWNlZC1tb3Rpb246cmVkdWNlKXsucHVsc2V7YW5pbWF0aW9uOm5vbmV9fTwvc3R5bGU+CjxyZWN0IHdpZHRoPSI2NDAiIGhlaWdodD0iMjkwIiBmaWxsPSIjZWZmN2ZhIi8+CjxkZWZzPjxwYXRoIGlkPSJyb3V0ZXMiIGQ9Ik0xNDIgMTQ1SDI0ME0zODAgMTQ1SDQyMFE0NDAgMTQ1IDQ0MCAxMjVWNTVRNDQwIDM1IDQ2MCAzNUg0OTVNNDIwIDE0NVE0NDAgMTQ1IDQ0MCAxMjVRNDQwIDEwOCA0NjAgMTA4SDQ5NU00MjAgMTQ1UTQ0MCAxNDUgNDQwIDE2NVE0NDAgMTgyIDQ2MCAxODJINDk1TTQyMCAxNDVRNDQwIDE0NSA0NDAgMTY1VjIzNVE0NDAgMjU1IDQ2MCAyNTVINDk1IiBmaWxsPSJub25lIi8+PC9kZWZzPjx1c2UgaHJlZj0iI3JvdXRlcyIgc3Ryb2tlPSIjODhhY2I3Ii8+Cjx1c2UgaHJlZj0iI3JvdXRlcyIgY2xhc3M9InB1bHNlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZT0iIzAwNzc3YyIvPgo8Y2lyY2xlIGN4PSIzMTAiIGN5PSIxNDUiIHI9Ijc3IiBmaWxsPSIjMTAzYzUwIi8+Cjx0ZXh0IHg9IjMxMCIgeT0iMTQwIiBzdHlsZT0iZmlsbDp3aGl0ZSI+Q29ubmV4dW08L3RleHQ+PHRleHQgeD0iMzEwIiB5PSIxNjYiIHN0eWxlPSJmaWxsOiM4ZGU0ZGU7Zm9udC1zaXplOjE2cHgiPtCl0LDQsSAvINCm0JDQnNCYICsgUzM8L3RleHQ+Cjx0ZXh0IHg9Ijc4IiB5PSIxMjgiPtCQ0L/Qv9Cw0YDQsNGC0Ys8L3RleHQ+PHRleHQgeD0iNzgiIHk9IjE1OCIgc3R5bGU9ImZvbnQtc2l6ZToxNnB4Ij5ESUNPTTwvdGV4dD48dGV4dCB4PSI3OCIgeT0iMTgwIiBzdHlsZT0iZm9udC1zaXplOjE2cHgiPldvcmtsaXN0PC90ZXh0Pgo8dGV4dCB4PSI1NjIiIHk9IjQyIj7QnNCY0KE8L3RleHQ+PHRleHQgeD0iNTYyIiB5PSIxMTUiPtCV0JPQmNCh0Jc8L3RleHQ+PHRleHQgeD0iNTYyIiB5PSIxODkiPtCS0YDQsNGH0Lg8L3RleHQ+PHRleHQgeD0iNTYyIiB5PSIyNjIiPtCf0LDRhtC40LXQvdGC0Ys8L3RleHQ+Cjwvc3ZnPgo="
+            alt="Аппараты DICOM и Worklist через сервер Connexum связаны с МИС, ЕГИСЗ, врачами и пациентами"
+          />
+          <article>
+            <h3>Любое диагностическое оборудование и PACS (Vendor-Free)</h3>
+            <p>
+              Принимает и маршрутизирует исследования по стандартам DICOM и
+              DICOMweb с аппаратов любых производителей — КТ, МРТ, рентген,
+              маммография, флюорография, ангиография, УЗИ, ПЭТ-КТ. Умеет
+              индексировать существующие локальные архивы без остановки работы
+              отделения.
+            </p>
+          </article>
+          <article>
+            <h3>Готовые интеграции с МИС и открытый API</h3>
+            <p>
+              Штатные коннекторы к МИС БАРС, Софтраст, Витакор (FHIR R4),
+              Ариадна, Renovatio, Инфоклиника (HL7 v2), бесшовное открытие
+              исследования по ссылке из МИС, автоматическая передача протоколов
+              и открытые REST API / Integration API для корпоративных и
+              региональных систем.
+            </p>
+          </article>
+          <article>
+            <h3>Федеральный ЕГИСЗ: РЭМИ и РЭМД (СЭМД 224)</h3>
+            <p>
+              Регистрация исследований и отдача снимков (включая архивные) в
+              РЭМИ ЕГИСЗ. Автоматическое формирование и отправка СЭМД 224 в
+              федеральный РЭМД двумя каналами — напрямую через ИПС (с
+              ГОСТ-подписью) и через MedFlex.
+            </p>
+          </article>
+          <article>
+            <h3>Гибкая топология, S3-хранилище и мониторинг сети</h3>
+            <p>
+              Развёртывание в роли локального сервера, распределённого хаба (без
+              дублирования снимков в центре), концентратора или центрального
+              архива. Поддержка объектного хранилища S3 / MinIO с прямой отдачей
+              архивных исследований по DICOM без разархивирования. Встроенный
+              мониторинг серверов сети в реальном времени контролирует диски,
+              память, нагрузку, сроки лицензий и SSL-сертификатов.
+            </p>
+          </article>
+          <article>
+            <h3>Отечественные ОС и информационная безопасность</h3>
+            <p>
+              Сервер работает на Astra Linux, Ubuntu и Windows с СУБД PostgreSQL
+              (или встроенной SQLite для небольших установок). Гибкая ролевая
+              модель, ограничение видимости по клиникам-источникам, назначенным
+              исследованиям и IP, доменная авторизация LDAP / Active Directory,
+              вход по ЭЦП, шифрование HTTPS и журнал действий пользователей.
+            </p>
+          </article>
+          <aside>
+            Партнёры · TQ-03 <small>Логотипы на согласовании</small>
+          </aside>
+          <a href="https://connexum.ru/integracii"
+            >Подробнее об интеграциях, техтребованиях и API / SDK →</a
+          >
+        </div>
+      </section>
+      <section class="split" id="cost">
+        <div class="lead">
+          <div class="index"><b>04</b>Стоимость</div>
+          <h2>Прозрачная экономика владения без лицензий на каждого врача</h2>
+          <p>
+            Снижаем затраты на запуск и эксплуатацию цифровой диагностики и
+            предлагаем понятные форматы поставки под бюджет частной клиники или
+            государственного проекта.
+          </p>
+        </div>
+        <div>
+          <div class="compare">
+            <div class="switch" role="group" aria-label="До и после Connexum">
+              <button aria-pressed="false">Обычное отделение</button
+              ><button aria-pressed="true">С Connexum</button>
+            </div>
+            <div aria-live="polite">
+              <div class="metric">
+                Рабочее место<b
+                  data-before="Специализированная станция"
+                  data-after="Обычный ПК и Просмотрщик PRO в браузере"
+                  >Обычный ПК и Просмотрщик PRO в браузере</b
+                >
+              </div>
+              <div class="metric">
+                Регистрация<b
+                  data-before="Ручной ввод данных на аппарате"
+                  data-after="Автоматическая передача через Worklist"
+                  >Автоматическая передача через Worklist</b
+                >
+              </div>
+              <div class="metric">
+                Результаты<b
+                  data-before="Диски, плёнка и ручная выдача"
+                  data-after="QR-код с пин-кодом и письмо пациенту"
+                  >QR-код с пин-кодом и письмо пациенту</b
+                >
+              </div>
+              <div class="metric">
+                Архив<b
+                  data-before="Разрозненные PACS в филиалах"
+                  data-after="Единый хаб без дублирования снимков, S3"
+                  >Единый хаб без дублирования снимков, S3</b
+                >
+              </div>
+              <div class="metric">
+                Лицензии<b
+                  data-before="Доплата за каждого врача"
+                  data-after="По числу аппаратов, без доплат за врачей"
+                  >По числу аппаратов, без доплат за врачей</b
+                >
+              </div>
+            </div>
+          </div>
+          <details>
+            <summary>Четыре источника экономии</summary>
+            <p>
+              <strong>Без дорогих рабочих станций</strong> Браузерный
+              Просмотрщик PRO и редактор описаний работают на обычных ПК (от 4–8
+              ГБ ОЗУ) — не нужно закупать специализированные станции и лицензии
+              на каждое рабочее место.
+            </p>
+            <p>
+              <strong>Отказ от дисков, плёнки и ручной выдачи</strong> Личный
+              кабинет пациента с QR-кодом и автоотправкой по e-mail сокращает
+              расходы на расходные материалы и разгружает регистратуру.
+            </p>
+            <p>
+              <strong>Экономия на ЦОД и каналах связи</strong> Режим
+              распределённого хаба объединяет филиалы без дублирования
+              терабайтов снимков в центре, а поддержка S3 и автоархивации
+              снижает стоимость хранения.
+            </p>
+            <p>
+              <strong>Выше загрузка оборудования и врачей</strong> Modality
+              Worklist, умные макросы, подключение удалённых врачей и контроль
+              сроков ускоряют выпуск протоколов и повышают оборачиваемость
+              кабинетов.
+            </p>
+          </details>
+          <article>
+            <h3>Форматы поставки</h3>
+            <p>
+              Тарификация строится за юридическое лицо по количеству
+              подключаемых диагностических аппаратов, без привязки к числу
+              врачей, лаборантов, администраторов и выдаваемых результатов.
+            </p>
+            <small>Условия уточняются в коммерческом предложении</small>
+          </article>
+          <details>
+            <summary>Годовая подписка</summary>
+            <p>
+              Удобный старт для частных клиник и диагностических центров с
+              предсказуемым операционным бюджетом. Включает обновления ПО и
+              техническую поддержку на весь период подписки. Стоимость по
+              запросу (расчёт по числу аппаратов).
+            </p>
+          </details>
+          <details>
+            <summary>Бессрочная лицензия</summary>
+            <p>
+              Формат для государственных учреждений, крупных сетей и
+              региональных ЦАМИ (в том числе по 44-ФЗ и 223-ФЗ). Срок службы ПО
+              — бессрочно; гарантийное техническое обслуживание — 1 год с
+              момента приобретения с возможностью продления. Стоимость по
+              запросу (подготовка КП и материалов для ТЗ).
+            </p>
+          </details>
+          <details>
+            <summary>Комплексная поставка (ПАК и АРМ под проект)</summary>
+            <p>
+              Опция поставки «железо + ПО»: индивидуальный подбор серверного
+              оборудования (ПАК) и рабочих мест с диагностическими мониторами
+              под требования вашей организации. Стоимость рассчитывается
+              индивидуально для каждого проекта.
+            </p>
+          </details>
+          <a id="quote" href="#demo-form">Запросить расчёт стоимости ↘</a>
+        </div>
+      </section>
+      <section id="cases">
+        <div class="wide">
+          <h2>
+            Подтверждённый российский статус и практика реальных внедрений
+          </h2>
+          <p>
+            Connexum разработан ООО «Телерадиология и Информационные Системы»
+            совместно с практикующими специалистами лучевой диагностики и
+            соответствует требованиям регуляторов к отечественному медицинскому
+            ПО.
+          </p>
+        </div>
+        <aside>
+          Примеры внедрений
+          <small>TQ-02 · Пример структуры до утверждения</small>
+        </aside>
+        <article class="case">
+          <div>
+            <small>Масштаб</small> Диагностический центр / частная клиника
+          </div>
+          <div>
+            <small>Задача</small> Заменить зарубежный PACS, ускорить выпуск
+            протоколов и отказаться от выдачи дисков
+          </div>
+          <div>
+            <small>Решение</small> Локальный сервер Connexum (PACS + РИС +
+            Просмотрщик PRO), интеграция с МИС и РЭМД, ЛК пациента с QR-кодом
+          </div>
+          <div>
+            <small>Эффект</small>Срок внедрения в днях, сокращение времени
+            выдачи протокола, доля электронных выдач
+          </div>
+        </article>
+        <article class="case">
+          <div><small>Масштаб</small> Сеть медицинских клиник</div>
+          <div>
+            <small>Задача</small> Объединить аппараты разных вендоров и
+            организовать единый пул рентгенологов без дорогого ЦОД
+          </div>
+          <div>
+            <small>Решение</small> Распределённый хаб Connexum, единый рабочий
+            список, клинический аудит и мониторинг серверов филиалов
+          </div>
+          <div>
+            <small>Эффект</small>Число объединённых филиалов/аппаратов, рост
+            скорости описаний, экономия на инфраструктуре
+          </div>
+        </article>
+        <article class="case">
+          <div>
+            <small>Масштаб</small> Региональный контур / крупный клинический
+            центр
+          </div>
+          <div>
+            <small>Задача</small> Выстроить единый цифровой контур на
+            отечественной ОС с передачей в ЕГИСЗ и регламентной отчётностью
+          </div>
+          <div>
+            <small>Решение</small> Connexum на Astra Linux и PostgreSQL,
+            интеграция с региональной МИС, РЭМИ и РЭМД, формы № 039-5/у и № 30
+          </div>
+          <div>
+            <small>Эффект</small>Объём исследований, число подключённых
+            мо/рабочих мест, выполнение sla описаний
+          </div>
+        </article>
+        <aside>
+          Экспертная команда
+          <small>TQ-03 · Пример структуры до утверждения</small>
+        </aside>
+        <p>
+          Над развитием Connexum работают инженеры медицинской визуализации и
+          практикующие рентгенологи — поэтому интерфейс и процессы системы
+          отражают реальную клиническую работу отделения.
+        </p>
+        <div class="people">
+          <div><i data-icon="7"></i>Врач-рентгенолог</div>
+          <div><i data-icon="7"></i>Инженер медицинской визуализации</div>
+          <div><i data-icon="7"></i>Руководитель разработки</div>
+        </div>
+        <div id="registry">
+          <h3>
+            Единый реестр российского ПО <b>№ 24757</b
+            ><small>15.11.2024 · Класс 12.21 · ОКПД2 58.29.2</small>
+          </h3>
+          <div>
+            <p>
+              6 свидетельств о государственной регистрации программ для ЭВМ
+              (2022 и 2024 гг.) — хранение и централизация DICOM-изображений,
+              анализ DICOM, РИС, телерадиологическая ИС, МИС.
+            </p>
+            <p>
+              Технические условия и документация: ТУ 58.29.32-001-52962978-2022,
+              соответствие процессам приказа Минздрава № 560н, актуальные
+              руководства пользователя и администратора (версия 1.5).
+            </p>
+            <p>
+              Регистрационное удостоверение Росздравнадзора (РУ): в процессе
+              оформления.
+            </p>
+            <a href="https://connexum.ru/razreshitelnye-dokumenty"
+              >Смотреть все документы, свидетельства и руководства →</a
+            >
+          </div>
+        </div>
+      </section>
+      <section id="demo-form" class="split">
+        <div>
+          <h2>Посмотрите Connexum в работе на ваших задачах</h2>
+          <p>
+            Проведём живую онлайн-демонстрацию Connexum (30–40 минут): покажем
+            браузерный Просмотрщик PRO, редактор протоколов с умными макросами,
+            личный кабинет пациента и контур интеграции с МИС и ЕГИСЗ. Ответим
+            на вопросы руководителей, врачей и ИТ-специалистов и подготовим
+            предварительный расчёт под вашу конфигурацию. Свяжемся в течение 1
+            рабочего дня.
+          </p>
+          <ul>
+            <li>
+              Показ реальной системы на сценариях вашей организации (клиника,
+              сеть, регион или ЦДО).
+            </li>
+            <li>
+              Разбор интеграции с вашей МИС, парком аппаратов и требованиями
+              ЕГИСЗ.
+            </li>
+            <li>
+              Предварительный расчёт стоимости и рекомендуемую архитектуру
+              развёртывания.
+            </li>
+          </ul>
+          <a href="tel:+78001012243">8 800 101 22 43</a> ·
+          <a href="mailto:sale@cnxm.ru">sale@cnxm.ru</a>
+          <p>
+            Уже работаете с Connexum?
+            <a href="https://connexum.ru/podderzhka">Техническая поддержка</a> или чат «Команда
+            разработчиков» внутри системы.
+          </p>
+        </div>
+        <div>
+          <form><strong style="display:block;grid-column:1/-1">Демонстрационная форма. Не вводите личные данные. Заявки не отправляются.</strong>
+            <div class="fields">
+              <label
+                >Имя *<input
+                  required
+                  type="text"
+                  placeholder="Как к вам обращаться" /></label
+              ><label
+                >Телефон *<input
+                  required
+                  type="tel"
+                  placeholder="+7 (___) ___-__-__" /></label
+              ><label
+                >Рабочий e-mail *<input
+                  required
+                  type="email"
+                  placeholder="name@clinic.ru" /></label
+              ><label
+                >Организация или регион *<input
+                  required
+                  type="text"
+                  placeholder="Клиника, сеть клиник, МИАЦ или регион"
+              /></label>
+            </div>
+            <fieldset>
+              <legend>Что интересует</legend>
+              <label><input type="checkbox" /><span>Клиника / ДЦ</span></label
+              ><label
+                ><input type="checkbox" /><span
+                  >Сеть клиник / Регион (ЦАМИ)</span
+                ></label
+              ><label
+                ><input type="checkbox" /><span
+                  >Телерадиология / ЦДО</span
+                ></label
+              ><label
+                ><input type="checkbox" /><span
+                  >Интеграция / Партнёрство</span
+                ></label
+              ><label
+                ><input type="checkbox" /><span
+                  >Нужен расчёт стоимости / КП</span
+                ></label
+              >
+            </fieldset>
+            <label
+              >Комментарий<textarea
+                placeholder="Количество аппаратов, текущая МИС или удобное время звонка"
+              ></textarea>
+            </label>
+            <label class="consent"
+              ><input type="checkbox" required /><span
+                >Даю согласие ООО «ТИС» на обработку персональных данных в
+                соответствии с
+                <a href="https://connexum.ru/privacy">Политикой обработки персональных данных</a>
+                (152-ФЗ) *</span
+              ></label
+            >
+            <button class="cta">Запросить демонстрацию</button
+            ><small>* Обязательные поля · Демоформа без отправки данных</small>
+          </form>
+          <div hidden id="success" tabindex="-1">
+            <h3>Пример заполнения формы</h3><p>Это макет. Данные не отправлены.</p>
+            <a href="https://connexum.ru/razreshitelnye-dokumenty">Документы и реестр ПО</a> ·
+            <a href="https://connexum.ru/docs/">Онлайн-документация</a
+            ><small>Демонстрационный режим. Данные не отправлялись.</small>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div>
+        <a href="https://connexum.ru/"
+          ><img
+            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQkAAAA+CAYAAAA4YO7FAAAixklEQVR42u2dd5hVxfnHP+eW7ctSF5AqvSlYsGussUSsGHvERtQkYonEEqPGaNSIRqPGmJ8VsStYwQZiAZQIAkoTpHcW2L63zu+Pd4Zz7r3n3r3bAe/3efbZe+bMmZkzZ+ad933nfd+xlFJonAr8BhgKZANR9gxY+m8r8BHwOLCupRuVQQa7CyxNJMYCdwK5Ld2gZsBchBh+39INySCD3QGWUmoEMAnwtHRjmhGfA78CKlq6IRlksKvDg6yqPycCAXAU8MuWbkQGGewO8ETWLh/Z0o1oIQxt6QZkkMHuAB8eb0u3oaXQXPqXVkAPoA3gBcoRxemGlu6ADDJIBz5QDS9l90RT7t5YwNHASOBYoAOQo9ODiC5kDvAW8C6wraU7I4MMksHXVAVHS0uIbt1AdMt6oqUlqIpSVCgIXj+e/EKswtZ4i7viadcRT7tOYFkt3ReNhW7AX4HzEMIQjzygNdAVOA34BrgN+KSlG55BBm5oVCIRLdlEaP4MQj/MJrxsAdGSjajqSlQ4BCqOY/H6sHLy8BS1w9drEP7Bw/HveyjeLr12Z4IxEHgOOKgOzxwEvAFcDbzc0i+QQQbxaBQiEV6xiMCnbxKc/SmRjWvSeygSRlWWEaksI7J+BYEv38dT1A7/fkeQc9xI/Pse2tJ9U1cUA0+TSCC2AzOBxYiosRdwADDYkacIMfJaC3zR0i+SQQZONIhIRLdvpvrtZwlMm0h0x9YGNyZaWkLgs7cJzvyIrIOPJ/es0fj2HtjSfZQu/gzEU7YPECO174CQI70zcKl+xihQ2wB3AGciys0MMtglUG8iEZgxhaqXHyGy+sdGb5QKVBP4/F1C82aQe9Zock65CCsru0U7qhYcBFwSl/YGcBnuE34DcC9QBjwE+HX6UcBxiHFbMviBAfqvjU7bASxCuJVQimfbY3MwXmA1sExfd0M4nI5ABOFqZgMlScrKBfZHxpAX4Zjm62db6z7pgW0SPwdYWYc+LUK2qXsABUANsApYAGxJ8kw3ROSr1m2qQnQ+bmil3zei2+gBvtbPWLqfih33FwKbXcrx6LwdUuTdG+gFhPX9pcB6/dtwlfn6vWYB8ex4DnAg0Ff/LgH+B/xUh/6sN+pOJCJhqt54kuo3nkQFa5q0cdHSEiqf/TvhlYvIH3Uzntbtm6NP6oNfI4POYA1wI7VzBE8BZwHH6Gs/4kMzKUn+Y4FrkYHVNe7eWuBb4FFgapLnj9F1ggzu/9Pt/D1wDTIIzZioRgjP/cBrLmV1RQhhji5rNnAiYqR2N/bAB5k8y4DngXGI2JUMPoTLugwhhK0d98qAFcArwJMIcXSiPfCMrtcCAogCeZpLPX8ExiC7XD7dZ7/W97IRru6X+r6l++cll3Ky9Pseq98TRL/0iiPPFcAf9H0PcD2ys3UfwjkWO/IuAv4BPKuvD0S40cOwFwV0fz4FPIwQnyZDnYiEqqmi8qm/UvPpGw2s1Y/lzwKPF6IRITaRSNLsgWmTiG5ZT8G1D+Dt2LUOFTUL8pDJ4cRTyCpdG4LAf3QZQWTCVSMDzzmRvMBNyMDNSVJWV/33S+Au4EHsQessp3Vc/VcD/3Ipz3AKL+pnnnLJU4hNCAIIgXsaaOdSb3+Ee+qo38WN4ylCJv95Sd6xFcJdDNV9PgrhLgy+0/X/xZF2C6ITcq5oQ4HfYRP2KuAB/Q4gdgE5xBL+ZHNF6T4odKTFWzD74+77dH1XupQ3ECHepQhn+CbQ3SVfH11Ga0RsbTJbhrSJhApUU/HkHQSmTax7LV4vvl5D8PUZgnevnnjad8aTVwC+LAgHiVaUEd26gcja5YSXLSC8YlFCEaHvv6H8H2NoNfZRPMVdmqo/6oP+xH7ECuq2nfk6ortQyIqlSJxAvwXuIXbwlQLzdP5hyAQDmdxGlPl3XDlRhHAYC7ojkcEGQpzKgLbY4g/699+QlXaZIz2+nV0QrqOdrmMrIibkE4trgOlA/EDKAR4jkUAsQMSUtogIY9p2NEIQzkFEHdOmx4BTkBUYhHsaiRA7dB/fqMszeBT4Kq5e5+qsSG1X48wbccnrJNbVwIXY+quNup8KHHk8CKEvQcZWFBFfnETZ4AbE1mYWTYT0iEQ0QtX4cXUmEJ42Hcg67CSyj/gVvp79sfIKa31GVewgvHwhgenvEJz9KdGy7TvvhX+cR/njt9HqpkewCopqLauZsDexH24V6XERBlFSiyX7ICujk0BMRlaPJfq6H0IYTtLXHoTr+BKZZMlwODLR7wcmIJOtB8IOn+3I1wE4FyFUyWDM3F9FOJNVCHt8McLWZ+n7fuB8RKRyrn4XAxc5rkuAmxFiUqafOwJhxffVeY5DxJJxjue26Pd5GRnfPuA64H39fsfr+g1+QFj25kIuontagnzDGQjB+gNwOTYBH6L/f4WIGwsRAvxbYDQ2scxBiGLLEomaj1+j+v3xaRdqZWWTfdxIcn91Md5ufdJ+DsAqaI1/6GH4hx5GePkPVE96msBX7+8UR0LffUnlhIcoGH3nrmJPYcytDXbQuN6lFyMsusFcZGJsdEl7H9hPp3VEJt2fain/ToTAGKxFOJT2wC8c6fun0dbXEYfBoKOssYiMf21cWa2xOYB8Ylnvap3fqQMIIfFAtiCcmuEEzkU4ih2OvJP0n/FLOgDhUP6N6CJ8jjL/jrtCsimxFfleM/T1eoRIdAZGOPKtRUSqZY58Y5Bt9DMd+Xo3ZWNr9f4Mr1hE5fhxEI2kUx6+Hv0pvPlxCq66q84EIqGs3oMpvOFBCm94CG+xrYuomfwSgc/facp+qQuy4q7DNJ7JdztktTRQiG5go0veDYg871ydjyVW2RWPHxFFXzwqEM7CWVZbkutDQCbcI7grJZ9H5H6D9tjiEcAhCMdkMBl3JSEIQXzdcT047lmQb3APsbsglyMEwkn43keUr82Nj7EJhEGQRDH1M2JFPBDR5bO4tDya0Ho6ZcEqWEPVS/9Ele9Iq7Cs/Y6k4Jq/Na7OwPKIuNKtL+WP30p4yXegFFWvPIZ/n0PxtC1ucBUNRLz+wIvIvY2B7sTuYmwmcXA5MRNZpTro6x76b3uS/KtJvopuQJR9xo7DbHUmwxaSb3Fu0/X0jOsngyHEEqBSROfgc+nL+NUqDxH54o3QvgOeQMQuEG5imKPe7Yj5fIDmRzLnvvhdimTGRzXYOixoYgeslEQiOHsawf99llZBWYf8ksI/3ItV0LpJGurt0Y9WY/9F+T/GEFo8h8j6FdRMnkDehdc3Zf+kgx3EKgNbIexzYxhEdSRWK74VYUGTYR0yWQ2RKAQ6pchvtvfcEM9l1jYQgynyWLU8H9/GCxExwq1tiljFKiTnlh5FdlwO0NfmG0UQrmcuLYN0+zzdfE2KpJWpQDU1kyekJWb4Bx1IwTV/azICsbOx7TtTcP2DeLuKCFbz6ZtENqxqYKkNxmpiWenuiKa/MZBNLCGPkNrGoCbuvo/UIkJjKnU8tZSX6l6Wy3UewsXE/+WRSCQKkpS7DZjikl6F2ClkkAaSchKhhf8jtPB/tRbgadeR/NF34ClqW2vexoC3U3cKrrqLsnt+S7RkI8FZH5N75hXN12OJWIKs4AP0dWtka/HbNJ//BXABwmr6EGOaxxExpkb/N5PChxCOZIrRXGKJgiljV0e8yPYJsjOTRe2ELIvE7UuDPsTumBgUIIrRK0kfKkX6nhI02hXuREIpgt98ApFaDLksi7yRVze7f4V/n0PIPf1yql55lMDMKeScfCFWTovF8C1FbAgGONKuBF6g9jgRFrLdeLojbQK23L0JEVvy9HUxomNIZirdA1vUANk63B2C22yKu56F2Ak0BH5ki7GHvlYIl5WN9PtFiH1BuhrwZFy3n0TbhT0Kri8eLS0h9MPsWh/299+P7ONbJvpd7plX4tt7IOFlC4isXNwibXDgVWIVYIMQ7XptYb/OJ9ZaM4oMWrMyrSZWB9EOsRVIhiOINRJaTaxF4q6K74ntv6NJLSYVIduAZsK74SRi7SG+RgyPTD05yPawGwscIVaJaJG4g2LQh1iP3j0OrkQisnIx0dpcvi0POSMuwcrKoakRLS0h/NNCgnO/IPDFewRmTCGydhn+/Y+CSITQj/NapPMc+JLEWBBXIduV/Vzyt8E2h3Z24BfAh47rbYhtgIGln3PbF++DWDM6J81HJPo37IqYhRgLGRyG+G+4IRcYr/tqGqJbGBKXpzVi/2F0HRGkr59AuAdnPVe71BEmkbs5j0Qv306IncUu61TUGHAVN8KrlqIC1akf7NGPrKGHN13LIhGCc6YT+OoDwkvmEd2yTiJbaVj+LKxc4fKCMz7Ev88h+HoOqG9tDUUUMV0+COEiDC5DLPymIboGE0/iUP3nJNI7EEeh0riyn0cMlIwydABiYvxXZHIp4GCEPe/veG4NMpl2B5QjBlGP6WsPMvlaI/YSa3TaUMQ4yxgc9ULsCOL77PfEGn99jPhAgBiOHYe9IzIG4d7iLVO/Qvw7DLohHOOziPdlJ8QhbH9sfdIeCdcXi6yr3QPVv9+RWIWtm6RRwTmfazf0pVit2uLtsBe+njL+o5XlRDevJbJh1U6iEVo4m9JbziP7F6eTe/pleDv3aEj19cVyZPV7EfGmNOhOoht5PCoQ3cSnLveWALciTj9GgXkIMrCNKNKFWI1/iFiz7d0BzyBm4kZEKEIm9LWIyJSFcEvOLeEgcDuxrtX7IdaLBmUIATdixlzE6OwWfd0B4TrOJVbE+ADxbB3uSOtGrPMYiMv2asSbd49EIpGIRGoPIOP14R88nMaGCtZQ9cKDBKa/jX+/o8g771p8PQfgadsBLM/O9kVKNhBZtZTA5+8S/OZTVE0VqqqCmskTCH33JfmjbibrkBNaoj+/QXwe7gdOTvOZBcjAm5QizwuIcuxubA9LH7HGSQZbdXkvuNyLN4hKJSvGb5/Gy/8eYiOO55JcueeJK8stbzXCAUCsLqET7rYeZQghfNWRlo9MeKeF3XgSDdAeAc5APC5BJvilwH8deUoRwv0qybe0NyJ+IRc40rwkzqv4Ld5kwVHSzecn9ls0abCVBCKhQgFURWnKhzwFRXh79KMxoaoqKB93PaqyjMJbn8Q/8AD3jF4v3uKueIu7knXg0YS+/4aqlx/ZqWiNbFhF+bjryPvNTeSOGNWUfZcMC5ABeBbiO3AQwjab7bwQUIm4Ab+DcB6b0ij334hPxZWIuXU77EEVRHY8piJ6kJlJyihDVl1zPur6FPVVIrEbTLvXErvVF0LY7kJ9fwPJ4xqEkNU2gohH5UnybkO4ro+QiTdUl+/XzwUQIjgdEU/irSyPQbw/VyOTdT0itsRvX25CiMmD+tocUjWRWCvHr5BgxWMRpyxjj1GJEJ4HEIXomcg2uNkOrYyrr0Tfj+q6kgXN2ZFmvlJHfabvm8zq0gqv+0l599p7Z4KqLKP09t8QXp78qExf7yEU3fdKoyktVTBA+bjrsfxZFPz+XqycvDo9Hy3dRuX/3U3gc4dOyuuj4Hd/I+e4pLsv9yNehk0JD7Lad0WUWx7kA69HWOj6OoL1QkyRzXbnFmRC1yYn5iGrshlcVbj7gbjlrdZ5zWD0IfoVY4YeRgaum/WdyetDJkBU90GqPfYcRGzrhhDZMGLavZLk5t8dETEloNtVQXKzcws7cpZCiOFaYg3jDLyIqNNR59+M+L2Y9rdHLG2jOu9GYglFG2QXxVjmbsd9e7wVdoQrM1bctrsLdT5DTFK9Z4PhrmzxpLb69LRqg+VvPA6n+rXHsbxeCq8fB966HxbkKWpLwe/vRQWqCX6tfWQiYaqeux9ft774+rXYYV1RZOI2dpix+pZZVYfnassbJn2X+LrkNahBuLIFdXhmE+lxZSCEYWWaeSOIfieZjmcryf0sQIjCdmpHmf6rDeU0YxzURGrg9WFl18IhZGU3mpt2aMEsQgtnkz/6jnoRCAMrO5eCK27fabINEC3bTuUL/2jyMHsZZLAnI4FIWP5srMI2qZ+KNpIVaiRMzZSXyD7u7EaJX+kp7kLu6ZfFpIW+/5rgjA/rWWIGGWTgwkl48bRJPWFVoBpUwwlFaPFcVGU52Yee2OCyDLIPOzFWqaoUNZ9NRAVbwiM4gwx2f7gqH7xdUge6iW7bjKqupKEIzZuBt9fgtMLapQuroHWCkVf4xwVE1jR+6P8MMvg5wJVI+HoNxMpvlfSh6LbNRLak2j1LA+EQ4dVL8ffbt2HluLW/31DbrgLZsQkv+74BJWaQwc8X7kSiW9+UoetVdSWRnxbREETLt6NKt+Fp17FB5bi+VPvOWNmO3RelmuQQoQwy2EVQf41/GnAlElZha/zDUjgbqijBeV82SC+hqitRNZVY2XWziUgHVlY2eGJ3d6M7tiYeWpzBnoJixGhtHxKtFpsTFuJ8dyhiy9IcOACxCr2PWJP1RkNSg4is4cekNJYKzZ9JZHMDRI5oVMypa4tZUR9EIgkETIUCjbcrk0Eq+JGBezSNF6GrNoxEgtpOQIy2Wgo+xPHuPcSEvjlwFeIK8CfSi2heZyQlEv4B++Pf/8ikD0ZLNjUsYrU/G1VdhSqrLS5L3RHZugEViLWNsPzZ4NklQvDv6WiLHHE3BYlV2RzIRaweO9C4IfnqCoVYh7YldZTyxsTLiCPac8gZIo2O5KaVHi85J12Q8qDemg9fIVpPBaYnrwArN4/wTwvr9XwqhH+cnxCb0ypqG6PMzKDJUIM4HGXTfGHdDDsaoInPxUwDJhRfsEGlpI+piHhzKamtPuuNlLMma9gRZB95atL70S3rqXrjyXpVbBW0wtulF8G5X6R9pkc6UNWVhBZ8nZDu6963HqXVG36EBX4OifkwA4lb6abo8SHs4ouIF+nHwG2Ib4YTZyMBVv6C+Bz8E1lBRiCu42/qMgbFPdcLccN+E3E8M+iEsKiTdTmvIiu/c1XIQ3xc3gR+pds/RT/jJkqMQOJfmGhPFyArXXycyROwHdGmIU5Yg3DHUN2GqTr/M0gEbLexG9TpVyJu918iTlzOOBvZiHv5RMR5q5f+NjMRMeEyEgPtgsTxuAuJvzkLEW3OJ30dSLbuhwmIU9jHiJNZsoF5gu7Lr3X/H4ocCfAqEjbAjI+TdZmPkOgtezgSo+NLxBluHPbxh07kIUTmNWQMTsd5Ulp43U8qFSKb1qqSK45SW07r7fq39eyBqmbqRFUfVL31lNpyRj8VXDCrXs+7oeaL99SWM/vFtvG8YSq09Lv4rPcppWiCvyyl1MOOenYopSr070ql1G8ceXOUUk84u8Txe4lS6kBH3nt0+lKl1BeOfDcopfo5nr0trj2/c+Q9Qaftq5Sa60ivdPx+RilVoPO11vUppdRHSqlN+neZUmqQy7vfluSzPKzvW0qpW5VSQfO5lFJh/XudUuqUuPLOUUptdJQT0f+jSqm7lVJenW+Mo29ecql/oVJqb503Xyk1U6dP1PficYduq2nHcUqp1Y77Qcfv5xz95VNKTdLpkxzPFymlXnA8E3D8/kkpdWzce1+lYseCUkptVUo9rX9XKKWG67w36bRNSqn+jjKuVva4C+k/pZQqUUqd78jXSik13lHPNv1dTJnH18p/e4q7kH/pLUn9KlQoSOVz9xFalG5waBv+YUdgZedQ9drjMVGn6otoaQnVk55OOKHc12cI3h7961lqnXEQdkSj+xHqfzDCBeQgQVSMSesoJHxaEFlVhiOxGWciYe8ewj7Z2ihZ+iAr49362enAUiRICkjMTLMSWtgnVs1AVuM8ZEUZhsiwIxFF4/WIq/Kl2FGko9hekccjno9jkBgKbo5U4xHuwXiWPqXbY9jNEbrdfmSFOxRRcL6HKBwfxVY89kFWx46Ii/w5+l1e1O/1Z4QTcKKPLvN6hGsysSYGIsclgugNqh3tWaHL/p3+DXLepjl+rqtuazckxN5IXcc/df9cgoQNNGW7YYyuP4Ks0IfoOpcgHMET2FzAEET5mavvX4pE0npX16UQr08zyM3EqXakHYGcb5qPcCOHIxHcJyBc3kPYYRVPRDicGt1vQ3U/f4XsGv22Vk7CoOrN/yTlJrac1lttG320Cv4wO62ydiIcVmUP/1FtOa23qnzxobo961JW+aM3u7at+pPX3Z5oKk7iTF1+RCl1hiM9Tyl1kl4BcjQFn6Pz3hNXRl+9ckSUvfrfbj6FUupsl3ov1fd3KKWGOcpZo9Nv1GmnKFmJS5VSg+PKMKvSbCUcUYFS6jtHWoc03j9fKbVMPzPGke5XsnIrpdSzcc8UKHtFH63T7nS8z4Fxed/T+ceqWE4ioJQaGZf3e33vVZ2Wq5SaqtO+VUq1c+Qfpfs8qJQ6VcVyYuVKOAqT16eUelnfW6SEW0AlchKdlVKLddqEuPc+Sdmrtnnvsfq6Uil1clz/TdH3Niql9o9795VKqd467Rmd9m5cfV6l1Fdx4+E6fV0S18+ddP1D047Ll3vG5UTLtlM98b+u9yMb11D+wLXkj/4L2YedlF6hXi+5Iy4h9O1nVL3xJFZOLrlnX5Vuk2yEQ1Q+/wA1nyYe6+gfPJzsw9INEtUoWITEJeiKRDo6B3F3noXIs0ax1htbruyHvcJGEflVIfL1YER+NavUOkTGjMd0JKBMN2Ql+Q7haroQe0jNvshKHERWNxMvIowtH3fX5Ti10l+RPAiKE4XYxj1OI5j22HqHzo73BVE4Gl3IvnH/v0FCxBlUILqAfBLjcZQgXIcz7xLdh2asO4/HW0BsXIcfEc6pAFvXYKIffa/bYhBGguOcp79lL9xPBNsbO6z/u3H3ZiExOgdjn8puomUtQXRFBiGEGz2R5LpEpd9zmL5ug+hRzHgKYQfOMQdLf6PfuS2i+/gI4TBnIrqnOgTv9HjJv+QmLH8WVW8+mcDSA0S3b6bi4RsJL51H7hmXp+XZ6es9hNzTL6dy/INUvvAgkQ2ryf31NTEHBKdCZO1yKsc/SHDWxwn3rNx88i66YWfA3GbCYoRdvRvZt3aGNpuDsJJvI8FRTP+fYXoZmxgEkckTrxiL4v7dViFEyLCn/0GiKVnIBzexENo6/v/RdBV2VKVqXW8esexzujsVKsnvPOwBerxuo8eRL4iteDT5wZ0wJYunoEg9gZLlN4PZ43hPk98cbFxO4iFCO/R/P8m3PAuwQ/fFx5QIY+9ItEK+q3nvMhID4JgANMm2eZV+3oioByMLhddxP6T72YyhGYioNRYhUOakqyii7Ly1bhF+LQ95F1yHp20xlRMedj1IWAUDVE/8L6G5X5Bz2iiyhh+Hp1XqLePcMy4nvO4nAtMmUvPxa4QWzCTnxPPJGn4sno5dE4y6VE0VkXUrCM78kJqpbxEtcQmuZFnkXzIW/6DGj8WZBj4APkc0ycP0/xMRovFvhFJvwR6If0a4BUMQwshk9WGv5lbc/3hEEMo/Stc3BNu45l1sDsZMrlU6bxX2gDFybVjfd2r567N/7JyYNdh6lUcQ3YLhHiK6HV5k0ljYgWs7uJSbj3AslSQSC6uW63TvGZggMAUkEmczGcMkRuw2qEQmZZYjv4EXO2ap0TOY92mLTHgnoejs0q/x71OFHRVrvO5rE4vUhNbzEXvUwnPIGDkQ4TAOQoj4L4DH6h4G3LLIOflCfL0GUznhYULz3E9YC69cTMWjN+PrOYCsg4/HP+RgvF16YRUWJVpy+vwUXHk7qnwHwdlTiWxcQ+XzD1D1xpP4eg/G26k7VkERKIUq30Fk/QrCP/2AqnEP+29l5ZB38Y3knNxctjwxGIgoIMuQ4Laf6fRzESOjzgh7ORmJ1jQYWYXmOMrwIEq5cuoW0Wkqwr72QiJsD0TiH0525DGRnoqRge1kz3shhGUFMqHrY+ZrYa9cTpuFrQiX1QtR0sWz5icjg79E/5+v+2A4MniNyJGLbKsOQLYCH6jXV0rvPdDtHIV8p+HIlq25b2IcLNd/bliBRMDqh5zU9rrj3sHYIt58/d7mewxAFKvP6usOSBxOSM7VGbFxASKudSb2+4JM/lxsMWt/hDCsRM58McFX/oSYeg+p91kBvv7DaHXz49RMfZOaj14lsmqpa77wysWEVy7GeudZPO064e3UHU9xFzz5heD1o8JBVHkp0a3rCcc5janKMkLzZxKaPzOdJgHgLe5K3sU3kn3UiLSfaWQcg+y7h5Fj719BVoRj9f0KRK8QRLTN9yLa7zKEmuchprajEGp/MiK7poMShCO5BtHCg8ixzpDz05G994MRzfedyOTtr9syCCEqI6ifMVQYmzicjnBM0xHOZAJwCiKCrUcmexTRMdyIEBdjD/IasnvTDuG+7tVlXYZ97kZTeu0ZzultJER/H2RX4C7d9jMRfRMIV7QDd25rPUIYbkMWilWIjUZXJNR/NkLY39b530NOGuup6xuAEPpzkAnt1KnEw6S/iOhKTkLEzmcRDuM0hGvNRsbX88g4uQVZMG5E7Es6IOMDYHWDDhSx8grIPfUSsg8/meDMjwhMf4fwqiWusSZUdSWRtcuJrF2etDzvXnuTP+ImvF32pnrKS2IUFQ6RDqzC1mQfcgK5Z1wRE8KuBfAG8nFGIEf9XYt8lNYIO3839mHC/0JWkkt13puwT9SuQYyMjPLKsF8FpPb6ew17Sw5k0DnZ0+0IUXoGUZZNRIiLYXsXIxPBBG01eoR0ox6XIITxFmTb7UjsoMOvIuLXdYg+5CrdtkL9/wnsrdwFOt8/EU7iLezDkyMIGz1J5zViWj6JE9Ww2jm1pIGw4eZ9jai1Sn/Dp3XbJyITzugODEuP7i9TtlNpOw4hMuciHN4Y7PND1yA6ASNWrgBGI9uu/RBdAcg4uEc/73xHI7I5330KQgz+osu6WPedEXeewz5V/RlErDgM4cw26nx5yFi5s1FOHfK0KSbnlIvIPvZswsvmE/rhG8KL5xJeuxy1Y6t7VCivD0+rNng798TXdx85gav/fjv1F/79jyI0bwbBmR8RWjyHyKY1CQTDysnD27U3/qGHk33oCfj6tljAWyc2I2zhhYjVXDf9gRYhK8oHjrwV2LYOpyKrR9iR1ykmzEZW4vWkjrI9ByEu3ZEPPs0lz9e6vsuRFaMtwpbOQAaNsRcIIhO+J4nh65NBIav+Jv3+edjnkUYQ4jED4Rj6IqvfckSz/jaxIsqLCLcwCtvDcyVCiN/CJn7zkcm6ncRjDacgrPUsRxve1nV+RiwBXY8Qg2xixYfJiGhxGbKa5yFi4GT9TYzcG9XfdyuxOyHbdV9/gliudkN0A9/q+uJ9Lj5GJu0pCCexHiH+ByOEzByJgP5uLyJcllMvch+yw/VrROz06e/6vv6mZlIu09/iUkTRXazffb4ud0ZCSP1GQyRMtKKMaMlGoiUbhbuIhMHyYOXk4WnTAU+HvbAKilL6hwCoilIiG1YR3boBVVMlZeQX4u3cA0/7vep7onhzhNT3Ym8/VdeS10JWoXTyNiaykFXTaL0bE35kdUsWOzAXW9lWG3J0WdU04RkTdWhHDfUTx7y6jAi2IteJfIQgdkIIjvOb3IIQ4A2I+JruSdmmn2vrOz8yHmLa1nTnF3p9eIra4ilqC70GNagoq6AIX999oW/jR7FqYhitfTpQdcjbmDBbj02B2mTFuhDDXSXkeUPbESHx8B4n+iCHNnVAuKXHEQ7hcMQiEmRLe2Ud6ky3n0O4fLM99pDTDDLYTbEYcUq7FTkF7ixs/RCIId3tNCPRzBCJDDLYtRBAtnWnY59X6kd0XZ8jXEZJfQuvD37ORCITgSaDXRlf6z+LWKvQZofnZzxXMgEvM9gdoGhBAgHgie5Ix2dnj8SqhheRQQZ7Pjz+QcPHNryY3Q7rEW+3DDLIoBZ4EGOOT1q6Ic2IEGIuvbyhBWWQwc8BHsQa7UIketDGhhW3SyOEWJFdhJifZpBBBmng/wFp3VmcWJVACgAAAABJRU5ErkJggg=="
+            width="146"
+            alt="Connexum"
+        /></a>
+        <p>
+          Отечественная платформа PACS/ЦАМИ, РИС и телерадиологии. Реестр
+          российского ПО № 24757.
+        </p>
+        <a href="tel:+78001012243">8 800 101 22 43</a
+        ><a href="mailto:sale@cnxm.ru">sale@cnxm.ru</a
+        ><a href="mailto:info@connexum.ru">info@connexum.ru</a>Москва, 121205,
+        ул. Зворыкина, 1к2, ИЦ Сколково<a class="cta" href="#demo-form"
+          >Запросить демонстрацию</a
+        >
+      </div>
+      <div>
+        <strong>Решения и продукт</strong
+        ><a href="https://connexum.ru/resheniya/kliniki">Для клиник и ДЦ</a
+        ><a href="https://connexum.ru/resheniya/seti-i-regiony">Для сетей клиник и регионов</a
+        ><a href="https://connexum.ru/resheniya/teleradiologiya">Для телерадиологии и ЦДО</a
+        ><a href="https://connexum.ru/o-produkte">Обзор платформы</a
+        ><a href="https://connexum.ru/o-produkte/cami-i-sistemy-hraneniya-dannyh"
+          >ЦАМИ и хранение данных</a
+        ><a href="https://connexum.ru/o-produkte/sredstva-vizualizacii"
+          >Просмотрщик PRO и визуализация</a
+        ><a href="https://connexum.ru/integracii">Интеграции с МИС и ЕГИСЗ</a>
+      </div>
+      <div>
+        <strong>Компания и документы</strong
+        ><a href="https://connexum.ru/razreshitelnye-dokumenty">Документы, реестр ПО и стоимость</a
+        ><a href="https://connexum.ru/primery-proektov">Кейсы и внедрения</a
+        ><a href="https://connexum.ru/komanda">Команда</a
+        ><a href="https://connexum.ru/nauchnye-stati">Публикации и новости</a
+        ><a href="https://connexum.ru/kontakty">Контакты и реквизиты</a>
+      </div>
+      <div>
+        <strong>Документация и поддержка</strong
+        ><a href="https://connexum.ru/podderzhka">Техническая поддержка и FAQ</a
+        ><a href="https://connexum.ru/docs/user/">Руководство пользователя</a
+        ><a href="https://connexum.ru/docs/admin/">Руководство администратора</a
+        ><a href="https://connexum.ru/docs/dev/">Документация разработчика и API</a
+        ><a href="https://connexum.ru/podderzhka#patients"
+          >Пациентам: снимки и протоколы выдаёт клиника, где проходило
+          исследование</a
+        >
+      </div>
+      <div class="legal">
+        © ООО «Телерадиология и Информационные Системы» (ООО «ТИС»)<br />ИНН
+        3304027070 · КПП 330401001 · ОГРН 1213300007898 · Реестр ПО № 24757<br />601501,
+        Владимирская область, г. Гусь-Хрустальный, ул. им. мл. лейтенанта
+        милиции Шитова И.В., д. 4, помещ. 1<a href="https://connexum.ru/privacy"
+          >Политика обработки персональных данных</a
+        >
+      </div>
+    </footer>
+  <script>const $ = (s) => document.querySelector(s),
+  all = (s) => [...document.querySelectorAll(s)];
+const paths = [
+  "M5 2h10l4 4v7M5 2v19h8M9 8h6M9 12h3M14 17l3 3 5-6",
+  "M12 2a10 10 0 1 0 .1 0M2 12h20M12 2q-9 10 0 20 9-10 0-20",
+  "M9 3H3v6h6zM21 15h-6v6h6zM13 6h5v5M11 18H6v-5",
+  "M2 13h5l3-9 4 16 3-9 2 2h3",
+  "M3 21h18M6 21V3h12v18M9 9h6m-3-3v6m-2 9v-5h4v5",
+  "M9 2h6v5H9zM2 16h6v5H2zM16 16h6v5h-6zM12 7v5M5 16v-4h14v4",
+  "M2 4h20v13H2zM8 21h8m-4-4v4M5 11h4l2-4 3 7 2-3h3",
+  "M12 3a4 4 0 1 0 .1 0M4 21a8 7 0 0 1 16 0",
+];
+const icon = (d) =>
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`;
+all("[data-icon]").forEach(
+  (el) => (el.innerHTML = icon(paths[el.dataset.icon])),
+);
+// Демонстрационные данные Explorer
+const bar = (title) =>
+  `<div class="bar"><img src="data:image/png;base64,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" alt="">${title}<span>2.4.6　 •　 Демо</span></div>`;
+const studies = [
+  "КТ|Грудная клетка|Срочно",
+  "МРТ|Головной мозг|В работе",
+  "РГ|Грудная клетка|Описано",
+  "КТ|Брюшная полость|Назначено",
+  "МРТ|Позвоночник|В работе",
+  "УЗИ|Мягкие ткани|Описано",
+  "КТ|Головной мозг|Назначено",
+];
+all(".desk").forEach(
+  (el) =>
+    (el.innerHTML =
+      bar("Исследования") +
+      '<div class="filters">⌕　Поиск исследований　　　 Сегодня ⌄　　　 Все модальности ⌄</div>' +
+      [
+        "Время|Метод|Исследование|Статус|Назначение",
+        ...studies.map(
+          (x, i) =>
+            `10:${String(54 - i * 8).padStart(2, "0")}|${x}|Врач 0${(i % 3) + 1}`,
+        ),
+      ]
+        .map(
+          (x) =>
+            '<div class="study">' +
+            x
+              .split("|")
+              .map((v) => "<span>" + v + "</span>")
+              .join("") +
+            "</div>",
+        )
+        .join("")),
+);
+const scan = '<img class="scan" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NjAgMzQwIj4KPGRlZnM+CjxmaWx0ZXIgaWQ9InRpc3N1ZSIgeD0iLTQlIiB5PSItNCUiIHdpZHRoPSIxMDglIiBoZWlnaHQ9IjEwOCUiPgo8ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii4wNTQiIG51bU9jdGF2ZXM9IjMiIHJlc3VsdD0ibiIvPgo8ZmVEaXNwbGFjZW1lbnRNYXAgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0ibiIgc2NhbGU9IjYiLz4KPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iLjc1IiByZXN1bHQ9ImEiLz4KPGZlVHVyYnVsZW5jZSBiYXNlRnJlcXVlbmN5PSIuNjUiIG51bU9jdGF2ZXM9IjMiLz4KPGZlQ29sb3JNYXRyaXggdmFsdWVzPSIwIDAgMCAwIDEgMCAwIDAgMCAxIDAgMCAwIDAgMSAxIDAgMCAwIC0uMzYiLz4KPGZlQ29tcG9zaXRlIGluMj0iYSIgb3BlcmF0b3I9ImF0b3AiLz4KPC9maWx0ZXI+CjxyYWRpYWxHcmFkaWVudCBpZD0ibHVuZyI+PHN0b3Agc3RvcC1jb2xvcj0iIzM0MzkzYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4MGMxMCIvPjwvcmFkaWFsR3JhZGllbnQ+CjxnIGlkPSJ3YWxsIj4KPHBhdGggZmlsbD0iIzllYTA5ZiIgc3Ryb2tlPSIjZGVkZWRkIiBzdHJva2Utd2lkdGg9IjMiIGQ9Ik0yMzAgMzdDMTgwIDQwIDE1OCAxMCAxMDEgMzVRLTE4IDgzIDI2IDIyOEM1MyAzMjEgMTMyIDMyMCAyMzAgMzEzIi8+CjxwYXRoIGZpbGw9IiNkMGQwY2MiIGQ9Ik0yMzAgNDlRODAgLTEyIDM5IDEzNFExNiAyNjUgMTEwIDI4NkwyMzAgMzAzIi8+CjxwYXRoIGZpbGw9IiNiM2I1YjMiIGQ9Ik0xOTggNTBRMTI2IDI2IDg3IDYxTDQ2IDEyMFExMTYgNTggMTk4IDY1TTQ1IDIxOFE4MyAzMDUgMTcyIDI3NEwyMjEgMjkyUTczIDMzMCA0NSAyMTgiLz4KPHBhdGggc3Ryb2tlPSIjZmFmYWY4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMTAiIGQ9Ik00MiAxNjNsLTEgMjBNNTIgMTE5bDctMTZNOTAgNzNsMjAtMTFNMTU0IDU0bDE2IDJNNDcgMjE5bDcgMTZNNzAgMjU0bDE3IDEyTTExMCAyNzZsMjYgNU0xNjQgMjcybDI3LTdNMjA0IDI1N2wxMi01Ii8+CjwvZz4KPC9kZWZzPgo8ZyBmaWx0ZXI9InVybCgjdGlzc3VlKSI+Cjx1c2UgaHJlZj0iI3dhbGwiLz48dXNlIGhyZWY9IiN3YWxsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NjApIHNjYWxlKC0xIDEpIi8+CjxwYXRoIGZpbGw9InVybCgjbHVuZykiIGQ9Ik0yMDIgODFRMTgzIDQ1IDEwOSA3NUMzMiAxMDcgMzQgMjQyIDExNSAyNjRRMTU0IDI3OCAyMDAgMjQ1UTIyMCAyMzEgMjA0IDIxNUMxODEgMTkxIDIwNiAxNzQgMTg5IDE0NFExODIgMTI5IDIwMiA4MU0yNjkgNzZRMzA0IDQ2IDM2MiA4M0M0MzMgMTI3IDQxOSAyMzggMzU4IDI2MVEzMTAgMjgxIDI3OCAyNTVRMjUzIDIzNyAyOTMgMjE1UTMyMyAxNDQgMjc0IDEyNloiLz4KPGcgZmlsbD0iI2UxZTFkYyIgc3Ryb2tlPSIjOWU5ZTljIiBzdHJva2Utd2lkdGg9IjMiPjxlbGxpcHNlIGN4PSIyNDQiIGN5PSIxNDIiIHJ4PSI0NyIgcnk9IjQ5Ii8+PGNpcmNsZSBjeD0iMjIxIiBjeT0iMTE5IiByPSIyMCIvPjxjaXJjbGUgY3g9IjI1OCIgY3k9IjIwOSIgcj0iMTciLz48Y2lyY2xlIGN4PSIyMzAiIGN5PSIyNDQiIHI9IjIxIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNyIvPjwvZz4KPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTIxMSAyNTJsMTkgNDYgMTktNDYtMTkgMTB6TTIwOSA0OWgzOXYxMmgtMzkiLz4KPHBhdGggc3Ryb2tlPSIjZGRkIiBzdHJva2Utd2lkdGg9IjEzIiBmaWxsPSJub25lIiBkPSJNMTgwIDE0NGwtMjcgNTNNMTgyIDE1M0wxMjUgMTI0TTI4NiAxMzdsNTIgNDlNMjg5IDE1M2w1NC00NSIvPgo8ZyBmaWxsPSIjMTExIiBzdHJva2U9IiNlZWUiIHN0cm9rZS13aWR0aD0iNCI+PGNpcmNsZSBjeD0iMjAyIiBjeT0iMTY5IiByPSIxMSIvPjxjaXJjbGUgY3g9IjI2OSIgY3k9IjE2OCIgcj0iOSIvPjxjaXJjbGUgY3g9IjE3NSIgY3k9IjE4NCIgcj0iOCIvPjxjaXJjbGUgY3g9IjMwMyIgY3k9IjE4MCIgcj0iOCIvPjwvZz4KPCEtLSDQodC+0YHRg9C00LjRgdGC0YvQuSDRgNC40YHRg9C90L7QuiAtLT4KPGcgc3Ryb2tlPSIjYzdjYmNhIiBmaWxsPSIjZGRkIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8cGF0aCBzdHJva2Utd2lkdGg9IjYuNSIgZD0iTTE2OCAxNjBMMTY0IDE4MyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjQuMSIgZD0iTTE2NCAxODNMMTczIDIwMCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuNiIgZD0iTTE3MyAyMDBMMTgwIDIwOCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTE4MCAyMDhMMTg4IDIwOCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTE4OCAyMDhMMTkzIDIwNyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTE4OCAyMDhMMTkwIDIxMiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTE4MCAyMDhMMTgyIDIxNSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTE4MiAyMTVMMTg0IDIxOSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTE4MiAyMTVMMTc5IDIxOSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuNiIgZD0iTTE3MyAyMDBMMTcxIDIxMCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTE3MSAyMTBMMTc0IDIxNiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTE3NCAyMTZMMTc2IDIxOSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTE3NCAyMTZMMTc0IDIyMSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTE3MSAyMTBMMTY5IDIxNCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTE2OSAyMTRMMTY5IDIxNyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTE2OSAyMTRMMTY2IDIxNiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjQuMSIgZD0iTTE2NCAxODNMMTU3IDE5NCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuNiIgZD0iTTE1NyAxOTRMMTU4IDIwNSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTE1OCAyMDVMMTYwIDIxMCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTE2MCAyMTBMMTYzIDIxMiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTE2MCAyMTBMMTYwIDIxNCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTE1OCAyMDVMMTU1IDIxMSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTE1NSAyMTFMMTU1IDIxNSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTE1NSAyMTFMMTUyIDIxNSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuNiIgZD0iTTE1NyAxOTRMMTUxIDE5OSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTE1MSAxOTlMMTUwIDIwNCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTE1MCAyMDRMMTUxIDIwNyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTE1MCAyMDRMMTQ4IDIwNiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTE1MSAxOTlMMTQ2IDIwMSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTE0NiAyMDFMMTQ1IDIwMyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTE0NiAyMDFMMTQyIDIwMSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjYuNSIgZD0iTTE2OCAxNjBMMTU1IDE4MyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjQuMSIgZD0iTTE1NSAxODNMMTUxIDE5NyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuNiIgZD0iTTE1MSAxOTdMMTUzIDIwNyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTE1MyAyMDdMMTU2IDIxMyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTE1NiAyMTNMMTYwIDIxNiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTE1NiAyMTNMMTU2IDIxNyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTE1MyAyMDdMMTUxIDIxNSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTE1MSAyMTVMMTUzIDIxOSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTE1MSAyMTVMMTQ2IDIxNyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuNiIgZD0iTTE1MSAxOTdMMTQ2IDIwNyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTE0NiAyMDdMMTQ1IDIxNiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTE0NSAyMTZMMTUwIDIyMSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTE0NSAyMTZMMTQ0IDIyMiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTE0NiAyMDdMMTQwIDIxMSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTE0MCAyMTFMMTM2IDIxNiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTE0MCAyMTFMMTM1IDIxMCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjQuMSIgZD0iTTE1NSAxODNMMTQyIDE5MyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuNiIgZD0iTTE0MiAxOTNMMTM1IDIwNCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTEzNSAyMDRMMTMzIDIxMCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTEzMyAyMTBMMTM1IDIxNSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTEzMyAyMTBMMTI4IDIxMyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTEzNSAyMDRMMTI4IDIwOSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTEyOCAyMDlMMTI3IDIxNCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTEyOCAyMDlMMTIyIDIxMCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuNiIgZD0iTTE0MiAxOTNMMTMzIDE5MSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTEzMyAxOTFMMTI2IDE5MiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTEyNiAxOTJMMTIyIDE5NCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTEyNiAxOTJMMTIyIDE5MCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTEzMyAxOTFMMTI3IDE4OCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTEyNyAxODhMMTIyIDE4NyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTEyNyAxODhMMTI2IDE4NCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjcuNSIgZD0iTTE2OCAxNjBMMTQ3IDE3OCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjQuNyIgZD0iTTE0NyAxNzhMMTQxIDE5MiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjMuMCIgZD0iTTE0MSAxOTJMMTQzIDIwMyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOSIgZD0iTTE0MyAyMDNMMTQ4IDIwOSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTE0OCAyMDlMMTUzIDIxMiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTE0OCAyMDlMMTUwIDIxMiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOSIgZD0iTTE0MyAyMDNMMTQxIDIxMCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTE0MSAyMTBMMTQxIDIxNCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTE0MSAyMTBMMTM3IDIxMSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjMuMCIgZD0iTTE0MSAxOTJMMTM1IDIwMSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOSIgZD0iTTEzNSAyMDFMMTMyIDIwOSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTEzMiAyMDlMMTMxIDIxNCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTEzMiAyMDlMMTI2IDIxMiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOSIgZD0iTTEzNSAyMDFMMTI5IDIwNCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTEyOSAyMDRMMTI2IDIwNyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTEyOSAyMDRMMTI1IDIwMyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjQuNyIgZD0iTTE0NyAxNzhMMTI3IDE4NyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjMuMCIgZD0iTTEyNyAxODdMMTE2IDE5NCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOSIgZD0iTTExNiAxOTRMMTEyIDIwMiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTExMiAyMDJMMTEwIDIwNyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTExMiAyMDJMMTA4IDIwNiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOSIgZD0iTTExNiAxOTRMMTA5IDE5NSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTEwOSAxOTVMMTA1IDE5NyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTEwOSAxOTVMMTA1IDE5MiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjMuMCIgZD0iTTEyNyAxODdMMTExIDE4NyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOSIgZD0iTTExMSAxODdMMTAwIDE5NCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTEwMCAxOTRMOTcgMjAzIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS4yIiBkPSJNMTAwIDE5NEw5MyAxOTYiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjkiIGQ9Ik0xMTEgMTg3TDEwMCAxODQiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjIiIGQ9Ik0xMDAgMTg0TDk0IDE4NCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTEwMCAxODRMOTYgMTc5Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iNy4wIiBkPSJNMTY4IDE2MEwxNDMgMTY5Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iNC40IiBkPSJNMTQzIDE2OUwxMzYgMTgxIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMi44IiBkPSJNMTM2IDE4MUwxMzkgMTg5Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS44IiBkPSJNMTM5IDE4OUwxNDMgMTk0Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS4xIiBkPSJNMTQzIDE5NEwxNDcgMTk1Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS4xIiBkPSJNMTQzIDE5NEwxNDQgMTk5Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS44IiBkPSJNMTM5IDE4OUwxMzggMTkzIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS4xIiBkPSJNMTM4IDE5M0wxNDAgMTk1Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS4xIiBkPSJNMTM4IDE5M0wxMzcgMTk2Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMi44IiBkPSJNMTM2IDE4MUwxMjggMTgzIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS44IiBkPSJNMTI4IDE4M0wxMjMgMTg3Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS4xIiBkPSJNMTIzIDE4N0wxMjEgMTkwIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS4xIiBkPSJNMTIzIDE4N0wxMTkgMTg4Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS44IiBkPSJNMTI4IDE4M0wxMjMgMTc5Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS4xIiBkPSJNMTIzIDE3OUwxMTkgMTc5Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS4xIiBkPSJNMTIzIDE3OUwxMjEgMTc1Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iNC40IiBkPSJNMTQzIDE2OUwxMjQgMTYyIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMi44IiBkPSJNMTI0IDE2MkwxMTIgMTY5Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS44IiBkPSJNMTEyIDE2OUwxMDQgMTc3Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS4xIiBkPSJNMTA0IDE3N0wxMDAgMTgzIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS4xIiBkPSJNMTA0IDE3N0w5OSAxODAiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjgiIGQ9Ik0xMTIgMTY5TDEwNCAxNjkiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjEiIGQ9Ik0xMDQgMTY5TDEwMSAxNzIiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjEiIGQ9Ik0xMDQgMTY5TDk4IDE2NyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuOCIgZD0iTTEyNCAxNjJMMTE5IDE1NCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOCIgZD0iTTExOSAxNTRMMTE1IDE1MSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMSIgZD0iTTExNSAxNTFMMTEyIDE1MSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMSIgZD0iTTExNSAxNTFMMTE0IDE0OCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOCIgZD0iTTExOSAxNTRMMTIwIDE0OCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMSIgZD0iTTEyMCAxNDhMMTIwIDE0MyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMSIgZD0iTTEyMCAxNDhMMTI0IDE0NSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjMuMiIgZD0iTTE2OCAxNjBMMTM1IDE1OSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuMCIgZD0iTTEzNSAxNTlMMTE5IDE3MSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMyIgZD0iTTExOSAxNzFMMTA5IDE4MiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOCIgZD0iTTEwOSAxODJMMTA4IDE5MCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNSIgZD0iTTEwOCAxOTBMMTEyIDE5NiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNSIgZD0iTTEwOCAxOTBMMTAzIDE5MyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOCIgZD0iTTEwOSAxODJMMTAxIDE4OCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNSIgZD0iTTEwMSAxODhMMTAxIDE5NiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNSIgZD0iTTEwMSAxODhMOTYgMTkwIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS4zIiBkPSJNMTE5IDE3MUwxMDQgMTc1Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMC44IiBkPSJNMTA0IDE3NUw5OCAxODMiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjUiIGQ9Ik05OCAxODNMOTggMTkwIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMC41IiBkPSJNOTggMTgzTDkyIDE4OCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOCIgZD0iTTEwNCAxNzVMOTUgMTczIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMC41IiBkPSJNOTUgMTczTDkyIDE3NyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNSIgZD0iTTk1IDE3M0w5MCAxNzIiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIyLjAiIGQ9Ik0xMzUgMTU5TDExNSAxNTIiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjMiIGQ9Ik0xMTUgMTUyTDEwMCAxNTAiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjgiIGQ9Ik0xMDAgMTUwTDkxIDE1NSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNSIgZD0iTTkxIDE1NUw4NyAxNjEiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjUiIGQ9Ik05MSAxNTVMODMgMTU1Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMC44IiBkPSJNMTAwIDE1MEw5MSAxNDUiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjUiIGQ9Ik05MSAxNDVMODYgMTQ1Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMC41IiBkPSJNOTEgMTQ1TDg4IDEzOSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMyIgZD0iTTExNSAxNTJMMTA2IDE0MSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOCIgZD0iTTEwNiAxNDFMOTkgMTM1Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMC41IiBkPSJNOTkgMTM1TDk0IDEzMyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNSIgZD0iTTk5IDEzNUw5OSAxMzAiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjgiIGQ9Ik0xMDYgMTQxTDEwNiAxMzIiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjUiIGQ9Ik0xMDYgMTMyTDEwMSAxMjgiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjUiIGQ9Ik0xMDYgMTMyTDEwOCAxMjciLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSI1LjQiIGQ9Ik0xNjggMTYwTDE0OCAxNTIiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIzLjQiIGQ9Ik0xNDggMTUyTDEzNiAxNTAiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIyLjEiIGQ9Ik0xMzYgMTUwTDEyNyAxNTEiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjMiIGQ9Ik0xMjcgMTUxTDEyMCAxNTIiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjgiIGQ9Ik0xMjAgMTUyTDExNyAxNTYiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjgiIGQ9Ik0xMjAgMTUyTDExNyAxNTMiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjMiIGQ9Ik0xMjcgMTUxTDEyMiAxNDkiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjgiIGQ9Ik0xMjIgMTQ5TDExOSAxNTEiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjgiIGQ9Ik0xMjIgMTQ5TDExOSAxNDYiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIyLjEiIGQ9Ik0xMzYgMTUwTDEzMCAxNDYiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjMiIGQ9Ik0xMzAgMTQ2TDEyNCAxNDciLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjgiIGQ9Ik0xMjQgMTQ3TDEyMiAxNDkiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjgiIGQ9Ik0xMjQgMTQ3TDEyMSAxNDciLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjMiIGQ9Ik0xMzAgMTQ2TDEyOCAxNDIiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjgiIGQ9Ik0xMjggMTQyTDEyNSAxNDEiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjgiIGQ9Ik0xMjggMTQyTDEyNyAxNDAiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIzLjQiIGQ9Ik0xNDggMTUyTDE0MSAxNDEiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIyLjEiIGQ9Ik0xNDEgMTQxTDEzMiAxMzkiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjMiIGQ9Ik0xMzIgMTM5TDEyNyAxNDEiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjgiIGQ9Ik0xMjcgMTQxTDEyNSAxNDMiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjgiIGQ9Ik0xMjcgMTQxTDEyNCAxNDAiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjMiIGQ9Ik0xMzIgMTM5TDEyNyAxMzMiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjgiIGQ9Ik0xMjcgMTMzTDEyMyAxMzIiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjgiIGQ9Ik0xMjcgMTMzTDEyNSAxMjkiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIyLjEiIGQ9Ik0xNDEgMTQxTDE0MiAxMzMiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjMiIGQ9Ik0xNDIgMTMzTDE0MSAxMzAiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjgiIGQ9Ik0xNDEgMTMwTDEzOCAxMjgiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjgiIGQ9Ik0xNDEgMTMwTDE0MCAxMjciLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjMiIGQ9Ik0xNDIgMTMzTDE0NSAxMzAiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjgiIGQ9Ik0xNDUgMTMwTDE0NSAxMjciLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjgiIGQ9Ik0xNDUgMTMwTDE0OCAxMjkiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSI0LjAiIGQ9Ik0xNjggMTYwTDEzNSAxMzAiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIyLjUiIGQ9Ik0xMzUgMTMwTDExNSAxMTkiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjYiIGQ9Ik0xMTUgMTE5TDEwMyAxMjEiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjAiIGQ9Ik0xMDMgMTIxTDk3IDEyOSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNiIgZD0iTTk3IDEyOUw5NSAxMzQiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjYiIGQ9Ik05NyAxMjlMOTEgMTI5Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS4wIiBkPSJNMTAzIDEyMUw5OCAxMTciLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjYiIGQ9Ik05OCAxMTdMOTQgMTE1Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMC42IiBkPSJNOTggMTE3TDk2IDExNCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTExNSAxMTlMMTA0IDEwOSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTEwNCAxMDlMOTUgMTA0Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMC42IiBkPSJNOTUgMTA0TDg4IDEwMyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNiIgZD0iTTk1IDEwNEw5MyA5OSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTEwNCAxMDlMMTA0IDEwMSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNiIgZD0iTTEwNCAxMDFMMTAyIDk3Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMC42IiBkPSJNMTA0IDEwMUwxMDYgOTciLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIyLjUiIGQ9Ik0xMzUgMTMwTDEyNCAxMDMiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjYiIGQ9Ik0xMjQgMTAzTDExMSA4NyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTExMSA4N0w5NiA4MiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNiIgZD0iTTk2IDgyTDg5IDg1Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMC42IiBkPSJNOTYgODJMODggNzciLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjAiIGQ9Ik0xMTEgODdMMTA4IDcyIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMC42IiBkPSJNMTA4IDcyTDEwNCA2NCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNiIgZD0iTTEwOCA3MkwxMTIgNjIiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjYiIGQ9Ik0xMjQgMTAzTDEyNiA4NSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTEyNiA4NUwxMjIgNzUiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjYiIGQ9Ik0xMjIgNzVMMTE1IDcyIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMC42IiBkPSJNMTIyIDc1TDEyMyA2NiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTEyNiA4NUwxMzEgNzQiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjYiIGQ9Ik0xMzEgNzRMMTI3IDY2Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMC42IiBkPSJNMTMxIDc0TDEzNiA2NSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjQuMyIgZD0iTTE2OCAxNjBMMTUzIDEzMSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuNyIgZD0iTTE1MyAxMzFMMTM1IDExOCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNyIgZD0iTTEzNSAxMThMMTIzIDExNiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMSIgZD0iTTEyMyAxMTZMMTE1IDExOSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNyIgZD0iTTExNSAxMTlMMTEyIDEyMiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNyIgZD0iTTExNSAxMTlMMTEwIDExNyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMSIgZD0iTTEyMyAxMTZMMTIwIDExMCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNyIgZD0iTTEyMCAxMTBMMTE3IDEwNyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNyIgZD0iTTEyMCAxMTBMMTIxIDEwNiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNyIgZD0iTTEzNSAxMThMMTMxIDEwMiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMSIgZD0iTTEzMSAxMDJMMTI1IDkwIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMC43IiBkPSJNMTI1IDkwTDExOSA4MyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNyIgZD0iTTEyNSA5MEwxMjMgODAiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjEiIGQ9Ik0xMzEgMTAyTDEzMCA5MSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNyIgZD0iTTEzMCA5MUwxMjggODYiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjciIGQ9Ik0xMzAgOTFMMTMxIDg2Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMi43IiBkPSJNMTUzIDEzMUwxNTYgMTE0Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS43IiBkPSJNMTU2IDExNEwxNTMgMTAzIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS4xIiBkPSJNMTUzIDEwM0wxNDkgOTkiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjciIGQ9Ik0xNDkgOTlMMTQ0IDk5Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMC43IiBkPSJNMTQ5IDk5TDE0OSA5NiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMSIgZD0iTTE1MyAxMDNMMTU1IDk3Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMC43IiBkPSJNMTU1IDk3TDE1MyA5NCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNyIgZD0iTTE1NSA5N0wxNjAgOTUiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjciIGQ9Ik0xNTYgMTE0TDE2MSAxMDUiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjEiIGQ9Ik0xNjEgMTA1TDE2MSA5OCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNyIgZD0iTTE2MSA5OEwxNjAgOTUiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjciIGQ9Ik0xNjEgOThMMTYyIDk0Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS4xIiBkPSJNMTYxIDEwNUwxNjYgMTAzIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMC43IiBkPSJNMTY2IDEwM0wxNzAgMTAxIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMC43IiBkPSJNMTY2IDEwM0wxNzEgMTA0Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iNS44IiBkPSJNMTY4IDE2MEwxNjQgMTI2Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMy42IiBkPSJNMTY0IDEyNkwxNTAgMTA3Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMi4zIiBkPSJNMTUwIDEwN0wxMzIgMTA0Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS40IiBkPSJNMTMyIDEwNEwxMjEgMTA4Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMC45IiBkPSJNMTIxIDEwOEwxMTggMTE2Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMC45IiBkPSJNMTIxIDEwOEwxMTUgMTA5Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS40IiBkPSJNMTMyIDEwNEwxMjYgOTYiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjkiIGQ9Ik0xMjYgOTZMMTIwIDk1Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMC45IiBkPSJNMTI2IDk2TDEyNSA5MCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuMyIgZD0iTTE1MCAxMDdMMTUzIDkyIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS40IiBkPSJNMTUzIDkyTDE0OSA4MiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTE0OSA4MkwxNDIgNzgiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjkiIGQ9Ik0xNDkgODJMMTUyIDc1Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS40IiBkPSJNMTUzIDkyTDE1NyA4NSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTE1NyA4NUwxNTYgNzkiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjkiIGQ9Ik0xNTcgODVMMTYzIDg0Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMy42IiBkPSJNMTY0IDEyNkwxNjkgMTA1Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMi4zIiBkPSJNMTY5IDEwNUwxNjggOTIiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjQiIGQ9Ik0xNjggOTJMMTYzIDg3Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMC45IiBkPSJNMTYzIDg3TDE1OCA4NiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTE2MyA4N0wxNjIgODEiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjQiIGQ9Ik0xNjggOTJMMTY3IDgzIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMC45IiBkPSJNMTY3IDgzTDE2NiA3OSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTE2NyA4M0wxNzAgODAiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIyLjMiIGQ9Ik0xNjkgMTA1TDE3OCA4OSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNCIgZD0iTTE3OCA4OUwxODIgNzkiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjkiIGQ9Ik0xODIgNzlMMTgzIDczIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMC45IiBkPSJNMTgyIDc5TDE4OCA3NCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNCIgZD0iTTE3OCA4OUwxODUgODEiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIwLjkiIGQ9Ik0xODUgODFMMTg2IDc0Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMC45IiBkPSJNMTg1IDgxTDE5MiA4MCIvPgo8Y2lyY2xlIGN4PSIxNTEiIGN5PSIxNzQiIHI9IjEuNSIvPgo8Y2lyY2xlIGN4PSI4OCIgY3k9IjIyMyIgcj0iMC4zIi8+CjxjaXJjbGUgY3g9IjEwNiIgY3k9IjIxNCIgcj0iMS44Ii8+CjxjaXJjbGUgY3g9IjE0NiIgY3k9IjEyNyIgcj0iMS4xIi8+CjxjaXJjbGUgY3g9IjE0MiIgY3k9IjExMCIgcj0iMS4wIi8+CjxjaXJjbGUgY3g9IjE1OSIgY3k9IjE1MyIgcj0iMS41Ii8+CjxjaXJjbGUgY3g9IjExMCIgY3k9IjIxMyIgcj0iMS42Ii8+CjxjaXJjbGUgY3g9IjE4MCIgY3k9IjExMyIgcj0iMS4yIi8+CjxjaXJjbGUgY3g9Ijk2IiBjeT0iMTMyIiByPSIxLjYiLz4KPGNpcmNsZSBjeD0iMTQyIiBjeT0iMTYwIiByPSIwLjMiLz4KPGNpcmNsZSBjeD0iMTgwIiBjeT0iMTQ4IiByPSIwLjUiLz4KPGNpcmNsZSBjeD0iMTMyIiBjeT0iMTg3IiByPSIwLjgiLz4KPGNpcmNsZSBjeD0iMTY5IiBjeT0iMjE5IiByPSIwLjYiLz4KPGNpcmNsZSBjeD0iMTI3IiBjeT0iMTY4IiByPSIxLjAiLz4KPGNpcmNsZSBjeD0iMTM1IiBjeT0iMjE5IiByPSIwLjciLz4KPGNpcmNsZSBjeD0iMTQzIiBjeT0iMjA0IiByPSIxLjkiLz4KPGNpcmNsZSBjeD0iMTU1IiBjeT0iMTYyIiByPSIxLjYiLz4KPGNpcmNsZSBjeD0iMTYyIiBjeT0iMTc3IiByPSIxLjYiLz4KPGNpcmNsZSBjeD0iMTMwIiBjeT0iOTciIHI9IjEuMSIvPgo8Y2lyY2xlIGN4PSIxMjgiIGN5PSIxNjkiIHI9IjEuNCIvPgo8Y2lyY2xlIGN4PSIxMTgiIGN5PSIxMzEiIHI9IjAuNSIvPgo8Y2lyY2xlIGN4PSIxMzQiIGN5PSIyNDMiIHI9IjAuNSIvPgo8Y2lyY2xlIGN4PSI5NCIgY3k9IjEyMCIgcj0iMS42Ii8+CjxjaXJjbGUgY3g9IjEwNCIgY3k9IjIxMiIgcj0iMC43Ii8+CjxjaXJjbGUgY3g9IjEzMSIgY3k9IjIyNiIgcj0iMC41Ii8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iMTU5IiByPSIwLjQiLz4KPGNpcmNsZSBjeD0iMTkxIiBjeT0iMTg2IiByPSIxLjciLz4KPGNpcmNsZSBjeD0iMTUyIiBjeT0iMTYwIiByPSIxLjciLz4KPGNpcmNsZSBjeD0iMTAxIiBjeT0iMTQxIiByPSIwLjYiLz4KPGNpcmNsZSBjeD0iMTI0IiBjeT0iMTg2IiByPSIwLjMiLz4KPGNpcmNsZSBjeD0iMTMzIiBjeT0iMTQ1IiByPSIwLjQiLz4KPGNpcmNsZSBjeD0iMTQ5IiBjeT0iODMiIHI9IjAuNSIvPgo8Y2lyY2xlIGN4PSIxMjAiIGN5PSIxNzMiIHI9IjAuOSIvPgo8Y2lyY2xlIGN4PSIxMTMiIGN5PSIxNzMiIHI9IjAuOSIvPgo8Y2lyY2xlIGN4PSI4OSIgY3k9IjE4MiIgcj0iMC42Ii8+CjxjaXJjbGUgY3g9IjE1NCIgY3k9IjIwNyIgcj0iMC44Ii8+CjxjaXJjbGUgY3g9IjEzOSIgY3k9IjE4OSIgcj0iMS43Ii8+CjxjaXJjbGUgY3g9IjE0MiIgY3k9IjE0MyIgcj0iMS40Ii8+CjxjaXJjbGUgY3g9IjEyNiIgY3k9IjE3MCIgcj0iMC40Ii8+CjxjaXJjbGUgY3g9IjE1MiIgY3k9IjE2NCIgcj0iMS4yIi8+CjxjaXJjbGUgY3g9IjEyMiIgY3k9Ijk0IiByPSIxLjUiLz4KPGNpcmNsZSBjeD0iMTY0IiBjeT0iMTg0IiByPSIwLjUiLz4KPGNpcmNsZSBjeD0iMTI3IiBjeT0iODciIHI9IjAuNyIvPgo8Y2lyY2xlIGN4PSIxMTciIGN5PSIxNDciIHI9IjAuOSIvPgo8Y2lyY2xlIGN4PSIxNDgiIGN5PSIyMDAiIHI9IjAuNiIvPgo8Y2lyY2xlIGN4PSIxNjgiIGN5PSIxNjgiIHI9IjEuNyIvPgo8Y2lyY2xlIGN4PSIxMDUiIGN5PSIxMTciIHI9IjEuMSIvPgo8Y2lyY2xlIGN4PSIxNDkiIGN5PSIxOTQiIHI9IjAuNSIvPgo8Y2lyY2xlIGN4PSIxMjIiIGN5PSIxNDgiIHI9IjEuNCIvPgo8Y2lyY2xlIGN4PSIxODYiIGN5PSIxNzYiIHI9IjAuNyIvPgo8Y2lyY2xlIGN4PSIxNTUiIGN5PSIyMDUiIHI9IjAuNyIvPgo8Y2lyY2xlIGN4PSIxNDciIGN5PSIxMDEiIHI9IjEuMSIvPgo8Y2lyY2xlIGN4PSI4NSIgY3k9IjE0OCIgcj0iMS40Ii8+CjxjaXJjbGUgY3g9IjEwMiIgY3k9IjE4OSIgcj0iMS4wIi8+CjxjaXJjbGUgY3g9Ijk5IiBjeT0iMTA1IiByPSIxLjYiLz4KPGNpcmNsZSBjeD0iMTQzIiBjeT0iMTYxIiByPSIwLjQiLz4KPGNpcmNsZSBjeD0iMTEyIiBjeT0iMjAxIiByPSIxLjEiLz4KPGNpcmNsZSBjeD0iOTIiIGN5PSIxNzgiIHI9IjEuNCIvPgo8Y2lyY2xlIGN4PSIxNDYiIGN5PSIyMTMiIHI9IjEuNyIvPgo8Y2lyY2xlIGN4PSIxMDQiIGN5PSIxNzciIHI9IjAuOCIvPgo8Y2lyY2xlIGN4PSIxMTEiIGN5PSIxODgiIHI9IjAuNiIvPgo8Y2lyY2xlIGN4PSIxMjgiIGN5PSIxNTQiIHI9IjAuNyIvPgo8Y2lyY2xlIGN4PSIxOTMiIGN5PSIxNzIiIHI9IjEuMCIvPgo8Y2lyY2xlIGN4PSI5MSIgY3k9IjIyNCIgcj0iMS42Ii8+CjxjaXJjbGUgY3g9IjEzOCIgY3k9IjIyNiIgcj0iMC44Ii8+CjxjaXJjbGUgY3g9IjEyOCIgY3k9IjE3OSIgcj0iMS4yIi8+CjxjaXJjbGUgY3g9IjEyMiIgY3k9IjEzOCIgcj0iMC45Ii8+CjxjaXJjbGUgY3g9IjEzOCIgY3k9IjIzMSIgcj0iMS45Ii8+CjxjaXJjbGUgY3g9IjE2OSIgY3k9IjEwNSIgcj0iMS43Ii8+CjxjaXJjbGUgY3g9IjExNSIgY3k9IjE4NiIgcj0iMS44Ii8+CjxjaXJjbGUgY3g9IjE4NiIgY3k9IjE1NCIgcj0iMC43Ii8+CjxjaXJjbGUgY3g9IjE3OCIgY3k9IjE4OCIgcj0iMC40Ii8+CjxjaXJjbGUgY3g9IjE0OSIgY3k9IjE0MiIgcj0iMC44Ii8+CjxjaXJjbGUgY3g9IjE3OSIgY3k9IjIxMyIgcj0iMC42Ii8+CjxjaXJjbGUgY3g9IjE1MSIgY3k9IjIwMCIgcj0iMC41Ii8+CjxjaXJjbGUgY3g9IjExNyIgY3k9IjE4MiIgcj0iMC42Ii8+CjxjaXJjbGUgY3g9IjEzNiIgY3k9IjE1MyIgcj0iMS4yIi8+CjxjaXJjbGUgY3g9IjEwMSIgY3k9IjE4NSIgcj0iMC45Ii8+CjxjaXJjbGUgY3g9IjE0NiIgY3k9IjE1NyIgcj0iMS42Ii8+CjxjaXJjbGUgY3g9IjE0MyIgY3k9IjE3NiIgcj0iMC41Ii8+CjxjaXJjbGUgY3g9IjEzMiIgY3k9IjIxNCIgcj0iMC43Ii8+CjxjaXJjbGUgY3g9IjE0NSIgY3k9IjE4NSIgcj0iMS43Ii8+CjxjaXJjbGUgY3g9IjE1OCIgY3k9IjE0MyIgcj0iMS42Ii8+CjxjaXJjbGUgY3g9IjEwNyIgY3k9Ijg5IiByPSIxLjkiLz4KPGNpcmNsZSBjeD0iMTE3IiBjeT0iMTQ5IiByPSIxLjAiLz4KPGNpcmNsZSBjeD0iMTI2IiBjeT0iMTYyIiByPSIwLjgiLz4KPGNpcmNsZSBjeD0iMTc2IiBjeT0iMjA3IiByPSIwLjciLz4KPGNpcmNsZSBjeD0iMTUxIiBjeT0iMTk0IiByPSIxLjMiLz4KPGNpcmNsZSBjeD0iMTI4IiBjeT0iMTI0IiByPSIwLjkiLz4KPGNpcmNsZSBjeD0iMTcxIiBjeT0iMTc1IiByPSIxLjQiLz4KPGNpcmNsZSBjeD0iOTUiIGN5PSIxNDQiIHI9IjEuMiIvPgo8Y2lyY2xlIGN4PSIxNjUiIGN5PSI4NSIgcj0iMS4xIi8+CjxjaXJjbGUgY3g9IjE0OCIgY3k9IjE0MyIgcj0iMC42Ii8+CjxjaXJjbGUgY3g9IjE1OSIgY3k9IjE0MSIgcj0iMC45Ii8+CjxjaXJjbGUgY3g9IjE2NyIgY3k9IjIwMyIgcj0iMS41Ii8+CjxjaXJjbGUgY3g9IjE2MCIgY3k9IjE4MSIgcj0iMC40Ii8+CjxjaXJjbGUgY3g9IjExNyIgY3k9IjE3OCIgcj0iMS4zIi8+CjxjaXJjbGUgY3g9IjEyMyIgY3k9IjEyMiIgcj0iMS4xIi8+CjxjaXJjbGUgY3g9IjE4MyIgY3k9IjE1MyIgcj0iMC41Ii8+CjxjaXJjbGUgY3g9IjE0MyIgY3k9IjExNiIgcj0iMS44Ii8+CjxjaXJjbGUgY3g9IjE1OSIgY3k9IjIwMyIgcj0iMi4wIi8+CjxjaXJjbGUgY3g9IjE1MiIgY3k9IjgzIiByPSIxLjkiLz4KPGNpcmNsZSBjeD0iMTY3IiBjeT0iMTE1IiByPSIwLjQiLz4KPGNpcmNsZSBjeD0iMTM0IiBjeT0iMTEzIiByPSIwLjQiLz4KPGNpcmNsZSBjeD0iMTU5IiBjeT0iMTY1IiByPSIxLjciLz4KPGNpcmNsZSBjeD0iMTU5IiBjeT0iMTU3IiByPSIyLjAiLz4KPGNpcmNsZSBjeD0iMTExIiBjeT0iMTMzIiByPSIxLjEiLz4KPGNpcmNsZSBjeD0iOTkiIGN5PSIxNzkiIHI9IjAuNSIvPgo8Y2lyY2xlIGN4PSIxNTEiIGN5PSIxMjQiIHI9IjAuOSIvPgo8Y2lyY2xlIGN4PSIxNDUiIGN5PSIxOTEiIHI9IjEuMyIvPgo8Y2lyY2xlIGN4PSIxNTQiIGN5PSIxNTAiIHI9IjEuNiIvPgo8Y2lyY2xlIGN4PSIxNjMiIGN5PSIxMjMiIHI9IjEuOCIvPgo8Y2lyY2xlIGN4PSIxNzMiIGN5PSIxMjciIHI9IjEuNiIvPgo8Y2lyY2xlIGN4PSIxMjIiIGN5PSIxNzEiIHI9IjEuMCIvPgo8Y2lyY2xlIGN4PSIxMTUiIGN5PSIxNzIiIHI9IjAuNyIvPgo8Y2lyY2xlIGN4PSIxNTYiIGN5PSIxNjMiIHI9IjEuNyIvPgo8Y2lyY2xlIGN4PSIxMjgiIGN5PSIyMDciIHI9IjEuOCIvPgo8Y2lyY2xlIGN4PSIxMDkiIGN5PSI4NSIgcj0iMC41Ii8+CjxjaXJjbGUgY3g9IjExNSIgY3k9IjE2NyIgcj0iMS42Ii8+CjxjaXJjbGUgY3g9IjE2OSIgY3k9IjE3NCIgcj0iMS41Ii8+CjxjaXJjbGUgY3g9IjExNCIgY3k9IjExNiIgcj0iMi4wIi8+CjxjaXJjbGUgY3g9IjE1NCIgY3k9IjIxNCIgcj0iMC42Ii8+CjxjaXJjbGUgY3g9IjEyOSIgY3k9IjIyNiIgcj0iMS4zIi8+CjxjaXJjbGUgY3g9IjEyNSIgY3k9IjE3MyIgcj0iMS4xIi8+CjxjaXJjbGUgY3g9Ijk1IiBjeT0iMTQyIiByPSIxLjQiLz4KPGNpcmNsZSBjeD0iMTMwIiBjeT0iMjIxIiByPSIxLjQiLz4KPGNpcmNsZSBjeD0iMTIwIiBjeT0iMjQ1IiByPSIwLjYiLz4KPGNpcmNsZSBjeD0iMTQyIiBjeT0iMTY0IiByPSIxLjAiLz4KPGNpcmNsZSBjeD0iMTc4IiBjeT0iMjAzIiByPSIxLjMiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSI2LjYiIGQ9Ik0zMDUgMTYwTDMxMSAxMjEiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSI0LjIiIGQ9Ik0zMTEgMTIxTDMxMiA5MiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuNiIgZD0iTTMxMiA5MkwyOTcgNzgiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjYiIGQ9Ik0yOTcgNzhMMjgzIDcxIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS4wIiBkPSJNMjgzIDcxTDI3MSA3MiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTI4MyA3MUwyNzYgNjciLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjYiIGQ9Ik0yOTcgNzhMMjkxIDY2Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS4wIiBkPSJNMjkxIDY2TDI4NCA2MSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTI5MSA2NkwyOTIgNTYiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIyLjYiIGQ9Ik0zMTIgOTJMMzI2IDgwIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS42IiBkPSJNMzI2IDgwTDMzMyA2OCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTMzMyA2OEwzMzYgNTkiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjAiIGQ9Ik0zMzMgNjhMMzQyIDY2Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS42IiBkPSJNMzI2IDgwTDMzNiA3OCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTMzNiA3OEwzNDEgNzQiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjAiIGQ9Ik0zMzYgNzhMMzQxIDc4Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iNC4yIiBkPSJNMzExIDEyMUwzMzUgMTAzIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMi42IiBkPSJNMzM1IDEwM0wzNDYgODYiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjYiIGQ9Ik0zNDYgODZMMzQ5IDc1Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS4wIiBkPSJNMzQ5IDc1TDM0OCA2OCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTM0OSA3NUwzNTUgNjkiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjYiIGQ9Ik0zNDYgODZMMzU1IDc4Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS4wIiBkPSJNMzU1IDc4TDM1NyA3MSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTM1NSA3OEwzNjEgNzQiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIyLjYiIGQ9Ik0zMzUgMTAzTDM1MyA5NyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTM1MyA5N0wzNjUgOTAiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjAiIGQ9Ik0zNjUgOTBMMzcyIDgzIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS4wIiBkPSJNMzY1IDkwTDM3NCA5MiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTM1MyA5N0wzNjMgOTkiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjAiIGQ9Ik0zNjMgOTlMMzcxIDEwMCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTM2MyA5OUwzNzEgMTAzIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iNy40IiBkPSJNMzA1IDE2MEwzMjIgMTMwIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iNC43IiBkPSJNMzIyIDEzMEwzMTUgMTEyIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMi45IiBkPSJNMzE1IDExMkwzMDcgMTA3Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS44IiBkPSJNMzA3IDEwN0wyOTkgMTA5Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS4yIiBkPSJNMjk5IDEwOUwyOTYgMTEyIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS4yIiBkPSJNMjk5IDEwOUwyOTQgMTA5Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS44IiBkPSJNMzA3IDEwN0wzMDMgMTAzIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS4yIiBkPSJNMzAzIDEwM0wyOTkgMTAzIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS4yIiBkPSJNMzAzIDEwM0wzMDIgMTAwIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMi45IiBkPSJNMzE1IDExMkwzMTkgOTkiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjgiIGQ9Ik0zMTkgOTlMMzE5IDg5Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS4yIiBkPSJNMzE5IDg5TDMxNyA4MSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTMxOSA4OUwzMjEgODIiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjgiIGQ9Ik0zMTkgOTlMMzI4IDk0Ii8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS4yIiBkPSJNMzI4IDk0TDMzMSA5MCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTMyOCA5NEwzMzQgOTQiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSI0LjciIGQ9Ik0zMjIgMTMwTDM0NSAxMjEiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIyLjkiIGQ9Ik0zNDUgMTIxTDM2MiAxMTEiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjgiIGQ9Ik0zNjIgMTExTDM3MCAxMDIiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjIiIGQ9Ik0zNzAgMTAyTDM3MiA5MiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTM3MCAxMDJMMzc4IDEwMCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOCIgZD0iTTM2MiAxMTFMMzc1IDExNiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTM3NSAxMTZMMzg0IDExNSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTM3NSAxMTZMMzgwIDEyMiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuOSIgZD0iTTM0NSAxMjFMMzYyIDEyOCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOCIgZD0iTTM2MiAxMjhMMzcxIDEzMCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTM3MSAxMzBMMzc5IDEzMSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTM3MSAxMzBMMzc2IDEzNiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOCIgZD0iTTM2MiAxMjhMMzY4IDEzNiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTM2OCAxMzZMMzc0IDEzOCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTM2OCAxMzZMMzY5IDE0MyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjUuMyIgZD0iTTMwNSAxNjBMMzIyIDE0NiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjMuMyIgZD0iTTMyMiAxNDZMMzMyIDEzNSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuMSIgZD0iTTMzMiAxMzVMMzMyIDEyNiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMyIgZD0iTTMzMiAxMjZMMzMxIDEyMCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOCIgZD0iTTMzMSAxMjBMMzI5IDExOCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOCIgZD0iTTMzMSAxMjBMMzMxIDExNyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMyIgZD0iTTMzMiAxMjZMMzM0IDEyMSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOCIgZD0iTTMzNCAxMjFMMzM0IDExOCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOCIgZD0iTTMzNCAxMjFMMzM1IDExOCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuMSIgZD0iTTMzMiAxMzVMMzQwIDEzMSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMyIgZD0iTTM0MCAxMzFMMzQ0IDEyOCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOCIgZD0iTTM0NCAxMjhMMzQ2IDEyNSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOCIgZD0iTTM0NCAxMjhMMzQ3IDEyOCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMyIgZD0iTTM0MCAxMzFMMzQ0IDEzMiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOCIgZD0iTTM0NCAxMzJMMzQ3IDEzMSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOCIgZD0iTTM0NCAxMzJMMzQ2IDEzMyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjMuMyIgZD0iTTMyMiAxNDZMMzM2IDE0MiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuMSIgZD0iTTMzNiAxNDJMMzQ1IDEzOCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMyIgZD0iTTM0NSAxMzhMMzQ4IDEzMyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOCIgZD0iTTM0OCAxMzNMMzQ5IDEyOSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOCIgZD0iTTM0OCAxMzNMMzUxIDEzMiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMyIgZD0iTTM0NSAxMzhMMzUzIDE0MSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOCIgZD0iTTM1MyAxNDFMMzU4IDE0MSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOCIgZD0iTTM1MyAxNDFMMzU1IDE0NSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuMSIgZD0iTTMzNiAxNDJMMzQ0IDE0MiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMyIgZD0iTTM0NCAxNDJMMzQ5IDE0MSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOCIgZD0iTTM0OSAxNDFMMzUxIDEzOCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOCIgZD0iTTM0OSAxNDFMMzUyIDE0MSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMyIgZD0iTTM0NCAxNDJMMzQ4IDE0NSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOCIgZD0iTTM0OCAxNDVMMzUxIDE0NSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOCIgZD0iTTM0OCAxNDVMMzUwIDE0OCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjMuNCIgZD0iTTMwNSAxNjBMMzM1IDE1MCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuMiIgZD0iTTMzNSAxNTBMMzUwIDE0MCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNCIgZD0iTTM1MCAxNDBMMzUzIDEzMSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTM1MyAxMzFMMzUxIDEyNyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNSIgZD0iTTM1MSAxMjdMMzQ5IDEyNSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNSIgZD0iTTM1MSAxMjdMMzUzIDEyNCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTM1MyAxMzFMMzU3IDEyOCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNSIgZD0iTTM1NyAxMjhMMzYwIDEyNSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNSIgZD0iTTM1NyAxMjhMMzYwIDEyNiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNCIgZD0iTTM1MCAxNDBMMzYwIDE0MSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTM2MCAxNDFMMzY2IDE0MCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNSIgZD0iTTM2NiAxNDBMMzcwIDEzNyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNSIgZD0iTTM2NiAxNDBMMzcyIDE0MSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTM2MCAxNDFMMzY0IDE0NyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNSIgZD0iTTM2NCAxNDdMMzY5IDE0OCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNSIgZD0iTTM2NCAxNDdMMzYzIDE1MSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuMiIgZD0iTTMzNSAxNTBMMzU1IDE0NSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNCIgZD0iTTM1NSAxNDVMMzYzIDEzNSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTM2MyAxMzVMMzY2IDEyNyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNSIgZD0iTTM2NiAxMjdMMzYzIDEyMyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNSIgZD0iTTM2NiAxMjdMMzcwIDEyMiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTM2MyAxMzVMMzY5IDEzMCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNSIgZD0iTTM2OSAxMzBMMzcyIDEyNSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNSIgZD0iTTM2OSAxMzBMMzczIDEyOSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNCIgZD0iTTM1NSAxNDVMMzcwIDE0NSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTM3MCAxNDVMMzc4IDE0MCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNSIgZD0iTTM3OCAxNDBMMzgyIDEzNyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNSIgZD0iTTM3OCAxNDBMMzgyIDE0MSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTM3MCAxNDVMMzc3IDE1MCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNSIgZD0iTTM3NyAxNTBMMzgzIDE1MiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNSIgZD0iTTM3NyAxNTBMMzgxIDE1NyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjcuNyIgZD0iTTMwNSAxNjBMMzQ1IDE2MSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjQuOCIgZD0iTTM0NSAxNjFMMzYwIDE0NyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjMuMCIgZD0iTTM2MCAxNDdMMzYzIDEzNiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOSIgZD0iTTM2MyAxMzZMMzY0IDEyNyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTM2NCAxMjdMMzYwIDEyMyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTM2NCAxMjdMMzY4IDEyMiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOSIgZD0iTTM2MyAxMzZMMzY4IDEyOSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTM2OCAxMjlMMzY3IDEyNCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTM2OCAxMjlMMzczIDEyNyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjMuMCIgZD0iTTM2MCAxNDdMMzcyIDE0NyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOSIgZD0iTTM3MiAxNDdMMzgxIDE0NCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTM4MSAxNDRMMzg2IDE0MSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTM4MSAxNDRMMzg3IDE0MyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOSIgZD0iTTM3MiAxNDdMMzc5IDE1MCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTM3OSAxNTBMMzgzIDE1MiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTM3OSAxNTBMMzgyIDE1MyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjQuOCIgZD0iTTM0NSAxNjFMMzYxIDE3NCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjMuMCIgZD0iTTM2MSAxNzRMMzcxIDE3OSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOSIgZD0iTTM3MSAxNzlMMzc4IDE3OCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTM3OCAxNzhMMzgyIDE3NSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTM3OCAxNzhMMzg1IDE3OCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOSIgZD0iTTM3MSAxNzlMMzc0IDE4NSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTM3NCAxODVMMzc4IDE4OSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTM3NCAxODVMMzczIDE5MCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjMuMCIgZD0iTTM2MSAxNzRMMzY1IDE4NCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOSIgZD0iTTM2NSAxODRMMzcxIDE4OSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTM3MSAxODlMMzc1IDE5MSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTM3MSAxODlMMzczIDE5MyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOSIgZD0iTTM2NSAxODRMMzYyIDE5MSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTM2MiAxOTFMMzY0IDE5NyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTM2MiAxOTFMMzU4IDE5MyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjMuOSIgZD0iTTMwNSAxNjBMMzM0IDE3MiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuNSIgZD0iTTMzNCAxNzJMMzU1IDE3MiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNSIgZD0iTTM1NSAxNzJMMzY3IDE3MCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTM2NyAxNzBMMzc0IDE2NSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNiIgZD0iTTM3NCAxNjVMMzc3IDE2MCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNiIgZD0iTTM3NCAxNjVMMzc5IDE2NCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTM2NyAxNzBMMzc3IDE2OSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNiIgZD0iTTM3NyAxNjlMMzgyIDE2NCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNiIgZD0iTTM3NyAxNjlMMzgzIDE3MiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNSIgZD0iTTM1NSAxNzJMMzY2IDE3OSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTM2NiAxNzlMMzczIDE3OSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNiIgZD0iTTM3MyAxNzlMMzc4IDE3NyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNiIgZD0iTTM3MyAxNzlMMzc3IDE4MSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTM2NiAxNzlMMzcxIDE4NCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNiIgZD0iTTM3MSAxODRMMzc3IDE4NSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNiIgZD0iTTM3MSAxODRMMzczIDE4OSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuNSIgZD0iTTMzNCAxNzJMMzQ2IDE5MCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNSIgZD0iTTM0NiAxOTBMMzU3IDIwMiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTM1NyAyMDJMMzY0IDIwNiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNiIgZD0iTTM2NCAyMDZMMzY5IDIwOCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNiIgZD0iTTM2NCAyMDZMMzY3IDIxMSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTM1NyAyMDJMMzYxIDIxMiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNiIgZD0iTTM2MSAyMTJMMzY3IDIxNCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNiIgZD0iTTM2MSAyMTJMMzYyIDIxOSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNSIgZD0iTTM0NiAxOTBMMzQ5IDIwNSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTM0OSAyMDVMMzU4IDIxMSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNiIgZD0iTTM1OCAyMTFMMzY1IDIwOSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNiIgZD0iTTM1OCAyMTFMMzYwIDIxOCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTM0OSAyMDVMMzQ2IDIxMyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNiIgZD0iTTM0NiAyMTNMMzQ5IDIxOSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuNiIgZD0iTTM0NiAyMTNMMzQzIDIxOSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjcuMCIgZD0iTTMwNSAxNjBMMzI3IDE4MCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjQuNCIgZD0iTTMyNyAxODBMMzQ3IDE4OSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuOCIgZD0iTTM0NyAxODlMMzYwIDE4NyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOCIgZD0iTTM2MCAxODdMMzY5IDE4MiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMSIgZD0iTTM2OSAxODJMMzc0IDE3OCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMSIgZD0iTTM2OSAxODJMMzc0IDE4NCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOCIgZD0iTTM2MCAxODdMMzcxIDE4OCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMSIgZD0iTTM3MSAxODhMMzc3IDE4NyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMSIgZD0iTTM3MSAxODhMMzc1IDE5MyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuOCIgZD0iTTM0NyAxODlMMzU5IDE5NyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOCIgZD0iTTM1OSAxOTdMMzY2IDE5NiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMSIgZD0iTTM2NiAxOTZMMzY5IDE5MyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMSIgZD0iTTM2NiAxOTZMMzcxIDE5OCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOCIgZD0iTTM1OSAxOTdMMzY2IDIwNCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMSIgZD0iTTM2NiAyMDRMMzcyIDIwOCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMSIgZD0iTTM2NiAyMDRMMzY5IDIxMCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjQuNCIgZD0iTTMyNyAxODBMMzQyIDE5OCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuOCIgZD0iTTM0MiAxOThMMzUzIDIwMyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOCIgZD0iTTM1MyAyMDNMMzYxIDIwMSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMSIgZD0iTTM2MSAyMDFMMzY2IDE5OCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMSIgZD0iTTM2MSAyMDFMMzY2IDIwMyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOCIgZD0iTTM1MyAyMDNMMzU4IDIxMCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMSIgZD0iTTM1OCAyMTBMMzY0IDIxMiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMSIgZD0iTTM1OCAyMTBMMzU3IDIxNSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuOCIgZD0iTTM0MiAxOThMMzQ3IDIxMSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOCIgZD0iTTM0NyAyMTFMMzU1IDIxNyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMSIgZD0iTTM1NSAyMTdMMzYxIDIxNyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMSIgZD0iTTM1NSAyMTdMMzU2IDIyMiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuOCIgZD0iTTM0NyAyMTFMMzQ4IDIxOSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMSIgZD0iTTM0OCAyMTlMMzUyIDIyNCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMSIgZD0iTTM0OCAyMTlMMzQ0IDIyNCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjUuNyIgZD0iTTMwNSAxNjBMMzE4IDE4NSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjMuNiIgZD0iTTMxOCAxODVMMzMwIDE5NCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuMyIgZD0iTTMzMCAxOTRMMzQwIDE5NyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNCIgZD0iTTM0MCAxOTdMMzQ2IDE5MyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTM0NiAxOTNMMzQ5IDE4OSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTM0NiAxOTNMMzUxIDE5MiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNCIgZD0iTTM0MCAxOTdMMzQzIDIwMyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTM0MyAyMDNMMzQ2IDIwNiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTM0MyAyMDNMMzQyIDIwNiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuMyIgZD0iTTMzMCAxOTRMMzMyIDIwNSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNCIgZD0iTTMzMiAyMDVMMzM2IDIxMiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTMzNiAyMTJMMzQxIDIxNCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTMzNiAyMTJMMzM2IDIxNiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNCIgZD0iTTMzMiAyMDVMMzMwIDIxMSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTMzMCAyMTFMMzMwIDIxNSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTMzMCAyMTFMMzI3IDIxMyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjMuNiIgZD0iTTMxOCAxODVMMzEyIDIwNiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuMyIgZD0iTTMxMiAyMDZMMzE2IDIxOCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNCIgZD0iTTMxNiAyMThMMzIzIDIyMiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTMyMyAyMjJMMzI5IDIyMyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTMyMyAyMjJMMzI4IDIyOCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNCIgZD0iTTMxNiAyMThMMzEwIDIyNSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTMxMCAyMjVMMzEyIDIzMSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTMxMCAyMjVMMzA1IDIyOCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuMyIgZD0iTTMxMiAyMDZMMzAyIDIxNSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNCIgZD0iTTMwMiAyMTVMMjk4IDIyMSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTI5OCAyMjFMMjk2IDIyNiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTI5OCAyMjFMMjkzIDIyNCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNCIgZD0iTTMwMiAyMTVMMjk1IDIxNyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTI5NSAyMTdMMjg5IDIxOSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjAuOSIgZD0iTTI5NSAyMTdMMjg5IDIxNyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjYuNSIgZD0iTTMwNSAxNjBMMzA4IDE4OCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjQuMSIgZD0iTTMwOCAxODhMMzE1IDIwMiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuNiIgZD0iTTMxNSAyMDJMMzI1IDIwOCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTMyNSAyMDhMMzM0IDIxMSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTMzNCAyMTFMMzM5IDIwOSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTMzNCAyMTFMMzM3IDIxNCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTMyNSAyMDhMMzI5IDIxNSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTMyOSAyMTVMMzM1IDIxNyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTMyOSAyMTVMMzI5IDIyMSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuNiIgZD0iTTMxNSAyMDJMMzE3IDIxMSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTMxNyAyMTFMMzIxIDIxNiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTMyMSAyMTZMMzI0IDIxOCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTMyMSAyMTZMMzIxIDIxOSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTMxNyAyMTFMMzE1IDIxNiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTMxNSAyMTZMMzE1IDIyMCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTMxNSAyMTZMMzEzIDIxOCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjQuMSIgZD0iTTMwOCAxODhMMzAwIDIwMiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuNiIgZD0iTTMwMCAyMDJMMzAwIDIxNSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTMwMCAyMTVMMzA0IDIyMSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTMwNCAyMjFMMzA5IDIyMyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTMwNCAyMjFMMzA0IDIyNSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTMwMCAyMTVMMjk0IDIyMyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTI5NCAyMjNMMjk0IDIyOSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTI5NCAyMjNMMjg5IDIyNyIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIuNiIgZD0iTTMwMCAyMDJMMjkxIDIwOSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTI5MSAyMDlMMjg2IDIxNSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTI4NiAyMTVMMjg1IDIyMCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTI4NiAyMTVMMjgwIDIxNSIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTI5MSAyMDlMMjg0IDIxMiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTI4NCAyMTJMMjgxIDIxNCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjEuMCIgZD0iTTI4NCAyMTJMMjgwIDIxMiIvPgo8Y2lyY2xlIGN4PSIzNDciIGN5PSIxOTQiIHI9IjEuNCIvPgo8Y2lyY2xlIGN4PSIzMDkiIGN5PSIxODIiIHI9IjAuNSIvPgo8Y2lyY2xlIGN4PSIzMTYiIGN5PSIxNTciIHI9IjEuNSIvPgo8Y2lyY2xlIGN4PSIzMTQiIGN5PSIxMzkiIHI9IjEuNyIvPgo8Y2lyY2xlIGN4PSIzMjkiIGN5PSIxODkiIHI9IjAuOSIvPgo8Y2lyY2xlIGN4PSIyNzgiIGN5PSIxOTMiIHI9IjAuOCIvPgo8Y2lyY2xlIGN4PSIzMzgiIGN5PSIxNTEiIHI9IjEuMSIvPgo8Y2lyY2xlIGN4PSIzNDQiIGN5PSIyMTMiIHI9IjAuOSIvPgo8Y2lyY2xlIGN4PSIzNzMiIGN5PSIxNTciIHI9IjEuNyIvPgo8Y2lyY2xlIGN4PSIzMTAiIGN5PSIxOTUiIHI9IjEuNiIvPgo8Y2lyY2xlIGN4PSIzNDkiIGN5PSIxNTciIHI9IjEuNSIvPgo8Y2lyY2xlIGN4PSIzMzAiIGN5PSIyMTAiIHI9IjEuMCIvPgo8Y2lyY2xlIGN4PSIzNTIiIGN5PSIxMjIiIHI9IjEuNiIvPgo8Y2lyY2xlIGN4PSIzNjYiIGN5PSIxNzAiIHI9IjAuOSIvPgo8Y2lyY2xlIGN4PSIzMzIiIGN5PSIxMjYiIHI9IjEuOSIvPgo8Y2lyY2xlIGN4PSIzNjIiIGN5PSIxOTIiIHI9IjEuMyIvPgo8Y2lyY2xlIGN4PSIzMTYiIGN5PSIyMDMiIHI9IjEuNiIvPgo8Y2lyY2xlIGN4PSIzMzEiIGN5PSIxOTciIHI9IjAuOSIvPgo8Y2lyY2xlIGN4PSIyOTUiIGN5PSIxNjYiIHI9IjEuMCIvPgo8Y2lyY2xlIGN4PSIzNjkiIGN5PSIxNTEiIHI9IjEuMiIvPgo8Y2lyY2xlIGN4PSIzNzkiIGN5PSIxODgiIHI9IjAuNyIvPgo8Y2lyY2xlIGN4PSIzMDYiIGN5PSIyNDIiIHI9IjAuNiIvPgo8Y2lyY2xlIGN4PSIzMjAiIGN5PSIxOTUiIHI9IjAuNCIvPgo8Y2lyY2xlIGN4PSIzNDIiIGN5PSIxMzYiIHI9IjEuMCIvPgo8Y2lyY2xlIGN4PSIzMjciIGN5PSIxMzIiIHI9IjEuNCIvPgo8Y2lyY2xlIGN4PSIzNDciIGN5PSIxNTIiIHI9IjEuOSIvPgo8Y2lyY2xlIGN4PSIzNDQiIGN5PSIxNzciIHI9IjEuNCIvPgo8Y2lyY2xlIGN4PSIzMzEiIGN5PSIxMjgiIHI9IjEuMiIvPgo8Y2lyY2xlIGN4PSIzNzIiIGN5PSIxNzgiIHI9IjEuNiIvPgo8Y2lyY2xlIGN4PSIzNTkiIGN5PSIxNzAiIHI9IjEuNSIvPgo8Y2lyY2xlIGN4PSIzMDUiIGN5PSI5NSIgcj0iMC43Ii8+CjxjaXJjbGUgY3g9IjI4NyIgY3k9IjE3NiIgcj0iMC40Ii8+CjxjaXJjbGUgY3g9IjMwMiIgY3k9IjIyNiIgcj0iMS42Ii8+CjxjaXJjbGUgY3g9IjM4MSIgY3k9IjEwMSIgcj0iMS40Ii8+CjxjaXJjbGUgY3g9IjMwMSIgY3k9IjE5MiIgcj0iMS4yIi8+CjxjaXJjbGUgY3g9IjMyMiIgY3k9IjE4NCIgcj0iMC41Ii8+CjxjaXJjbGUgY3g9IjM1NSIgY3k9IjE0OSIgcj0iMS45Ii8+CjxjaXJjbGUgY3g9IjMyNCIgY3k9IjE2NSIgcj0iMC45Ii8+CjxjaXJjbGUgY3g9IjM2NSIgY3k9IjIwMiIgcj0iMC42Ii8+CjxjaXJjbGUgY3g9IjMzNSIgY3k9IjIxMyIgcj0iMC42Ii8+CjxjaXJjbGUgY3g9IjI5NyIgY3k9IjExOSIgcj0iMC40Ii8+CjxjaXJjbGUgY3g9IjM5NSIgY3k9IjE3NiIgcj0iMS4zIi8+CjxjaXJjbGUgY3g9IjM5NCIgY3k9IjIwNCIgcj0iMC40Ii8+CjxjaXJjbGUgY3g9IjM1OCIgY3k9IjIwMyIgcj0iMS42Ii8+CjxjaXJjbGUgY3g9IjM4OSIgY3k9IjE0OSIgcj0iMS4yIi8+CjxjaXJjbGUgY3g9IjM0OSIgY3k9IjE3MCIgcj0iMS44Ii8+CjxjaXJjbGUgY3g9IjM5NyIgY3k9IjE3OSIgcj0iMS43Ii8+CjxjaXJjbGUgY3g9IjM5MiIgY3k9IjIwMyIgcj0iMC42Ii8+CjxjaXJjbGUgY3g9IjMzNiIgY3k9IjIwMCIgcj0iMS4yIi8+CjxjaXJjbGUgY3g9IjM0NCIgY3k9IjIzNSIgcj0iMS40Ii8+CjxjaXJjbGUgY3g9IjM1NSIgY3k9IjE3NyIgcj0iMC43Ii8+CjxjaXJjbGUgY3g9IjM0NiIgY3k9IjIzMiIgcj0iMS45Ii8+CjxjaXJjbGUgY3g9IjMyNyIgY3k9IjE1MSIgcj0iMC44Ii8+CjxjaXJjbGUgY3g9IjMyNSIgY3k9IjIxMCIgcj0iMS42Ii8+CjxjaXJjbGUgY3g9IjMyMCIgY3k9IjE1NiIgcj0iMS4wIi8+CjxjaXJjbGUgY3g9IjMyNCIgY3k9IjgwIiByPSIxLjUiLz4KPGNpcmNsZSBjeD0iMzQ0IiBjeT0iMTQ0IiByPSIxLjgiLz4KPGNpcmNsZSBjeD0iMzIwIiBjeT0iMTk1IiByPSIxLjciLz4KPGNpcmNsZSBjeD0iMjk5IiBjeT0iMTA2IiByPSIwLjgiLz4KPGNpcmNsZSBjeD0iMjgwIiBjeT0iMTc5IiByPSIxLjUiLz4KPGNpcmNsZSBjeD0iMzI4IiBjeT0iMTg3IiByPSIwLjciLz4KPGNpcmNsZSBjeD0iMzI3IiBjeT0iMTQyIiByPSIwLjQiLz4KPGNpcmNsZSBjeD0iMzkzIiBjeT0iMTc1IiByPSIxLjgiLz4KPGNpcmNsZSBjeD0iMzIwIiBjeT0iMTg2IiByPSIxLjAiLz4KPGNpcmNsZSBjeD0iMzU5IiBjeT0iMTQxIiByPSIxLjYiLz4KPGNpcmNsZSBjeD0iMzAwIiBjeT0iMTU5IiByPSIxLjUiLz4KPGNpcmNsZSBjeD0iMjc1IiBjeT0iMTMyIiByPSIxLjQiLz4KPGNpcmNsZSBjeD0iMzU2IiBjeT0iMTE2IiByPSIxLjUiLz4KPGNpcmNsZSBjeD0iMzU3IiBjeT0iMTE3IiByPSIwLjgiLz4KPGNpcmNsZSBjeD0iMzA5IiBjeT0iMTQ1IiByPSIxLjYiLz4KPGNpcmNsZSBjeD0iMzM4IiBjeT0iMTk2IiByPSIxLjkiLz4KPGNpcmNsZSBjeD0iMzMwIiBjeT0iMTI3IiByPSIxLjgiLz4KPGNpcmNsZSBjeD0iMzM4IiBjeT0iMTIzIiByPSIxLjYiLz4KPGNpcmNsZSBjeD0iMzY0IiBjeT0iMjM5IiByPSIxLjIiLz4KPGNpcmNsZSBjeD0iMzU4IiBjeT0iMTQwIiByPSIxLjAiLz4KPGNpcmNsZSBjeD0iMzQ2IiBjeT0iMTU4IiByPSIwLjciLz4KPGNpcmNsZSBjeD0iMzA1IiBjeT0iMTI3IiByPSIxLjkiLz4KPGNpcmNsZSBjeD0iMzA5IiBjeT0iMTQ2IiByPSIxLjIiLz4KPGNpcmNsZSBjeD0iMzQ0IiBjeT0iMTIxIiByPSIwLjYiLz4KPGNpcmNsZSBjeD0iMzQzIiBjeT0iOTciIHI9IjAuOSIvPgo8Y2lyY2xlIGN4PSIyOTQiIGN5PSIxMzIiIHI9IjEuNCIvPgo8Y2lyY2xlIGN4PSIzMDMiIGN5PSIxOTIiIHI9IjEuNSIvPgo8Y2lyY2xlIGN4PSIzNjkiIGN5PSIyMTgiIHI9IjEuMCIvPgo8Y2lyY2xlIGN4PSIzNTYiIGN5PSIxMTAiIHI9IjAuNCIvPgo8Y2lyY2xlIGN4PSIzMjMiIGN5PSIxNTYiIHI9IjEuNSIvPgo8Y2lyY2xlIGN4PSIzNDgiIGN5PSIxNTgiIHI9IjAuNSIvPgo8Y2lyY2xlIGN4PSIzNDMiIGN5PSI4MSIgcj0iMS44Ii8+CjxjaXJjbGUgY3g9IjM2NCIgY3k9IjE4NCIgcj0iMS44Ii8+CjxjaXJjbGUgY3g9IjM0OSIgY3k9IjEwNyIgcj0iMS40Ii8+CjxjaXJjbGUgY3g9IjI5MSIgY3k9IjE4MCIgcj0iMC42Ii8+CjxjaXJjbGUgY3g9IjMzMSIgY3k9IjExMiIgcj0iMS44Ii8+CjxjaXJjbGUgY3g9IjMwNSIgY3k9IjE5MSIgcj0iMS45Ii8+CjxjaXJjbGUgY3g9IjM0MiIgY3k9IjE3OCIgcj0iMS43Ii8+CjxjaXJjbGUgY3g9IjM2OCIgY3k9IjE0OCIgcj0iMS4xIi8+CjxjaXJjbGUgY3g9IjMxNCIgY3k9IjIxNCIgcj0iMC40Ii8+CjxjaXJjbGUgY3g9IjM1NyIgY3k9IjE1MCIgcj0iMS4wIi8+CjxjaXJjbGUgY3g9IjMzNSIgY3k9IjE0OCIgcj0iMC4zIi8+CjxjaXJjbGUgY3g9IjM2MCIgY3k9IjEzMSIgcj0iMC4zIi8+CjxjaXJjbGUgY3g9IjM2NyIgY3k9IjIwMCIgcj0iMS4wIi8+CjxjaXJjbGUgY3g9IjM4OSIgY3k9IjE0NiIgcj0iMS41Ii8+CjxjaXJjbGUgY3g9IjI4OSIgY3k9IjIyMCIgcj0iMS42Ii8+CjxjaXJjbGUgY3g9IjM0NCIgY3k9IjI0MCIgcj0iMS4wIi8+CjxjaXJjbGUgY3g9IjMzMiIgY3k9IjI0MiIgcj0iMC43Ii8+CjxjaXJjbGUgY3g9IjI3NyIgY3k9IjE5NyIgcj0iMS41Ii8+CjxjaXJjbGUgY3g9IjM2OSIgY3k9IjEyNyIgcj0iMS41Ii8+CjxjaXJjbGUgY3g9IjM4MyIgY3k9IjEyNiIgcj0iMS4yIi8+CjxjaXJjbGUgY3g9IjM2MCIgY3k9IjEwMCIgcj0iMC41Ii8+CjxjaXJjbGUgY3g9IjMzNyIgY3k9IjE1NCIgcj0iMS43Ii8+CjxjaXJjbGUgY3g9IjMxOCIgY3k9IjEzNiIgcj0iMC42Ii8+CjxjaXJjbGUgY3g9IjI5OCIgY3k9IjE4MiIgcj0iMC45Ii8+CjxjaXJjbGUgY3g9IjMyMiIgY3k9IjIwNSIgcj0iMS4wIi8+CjxjaXJjbGUgY3g9IjMyMCIgY3k9IjE0NSIgcj0iMS45Ii8+CjxjaXJjbGUgY3g9IjMwNyIgY3k9IjI0MCIgcj0iMS4xIi8+CjxjaXJjbGUgY3g9IjM3MyIgY3k9IjIzMiIgcj0iMS4yIi8+CjxjaXJjbGUgY3g9IjI5OCIgY3k9IjIzNyIgcj0iMC40Ii8+CjxjaXJjbGUgY3g9IjM1MiIgY3k9IjE2MiIgcj0iMS44Ii8+CjxjaXJjbGUgY3g9IjM3OCIgY3k9IjEzNCIgcj0iMS43Ii8+CjxjaXJjbGUgY3g9IjMzOSIgY3k9IjExMCIgcj0iMS40Ii8+CjxjaXJjbGUgY3g9IjM4NiIgY3k9IjIwNSIgcj0iMS4wIi8+PC9nPjwvZz48L3N2Zz4K">';
+all(".viewer").forEach(
+  (el) =>
+    (el.innerHTML = `<div class="tools">Просмотрщик <b>PRO</b><span>MPR</span>${["M10 3a7 7 0 1 0 .1 0M15 15l6 6M7 10h6m-3-3v6", "M12 2a10 10 0 1 0 .1 0M12 2v20M15 5v14m3-12v10", "M3 16L16 3l5 5L8 21zM7 12l2 2m1-5 3 3m0-6 2 2", paths[2], "M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"].map(icon).join("")}</div><div class="slice">${scan}<span>КТ · ОГК<br>AXIAL</span><span>R</span><span>Im 84 / 186<br>1.0 mm</span><span>W 1500<br>L −600</span><span>12.4 mm</span></div>`),
+);
+const firstSlice = $(".screen.viewer .slice");
+const secondSlice = firstSlice.cloneNode(true);
+secondSlice.querySelector("span").innerHTML = "КТ · ОГК<br>MIP";
+secondSlice.lastElementChild.remove();
+firstSlice.after(secondSlice);
+
+$(".editor").innerHTML =
+  bar("Редактор протокола") +
+  '<div class="mock"><div>Макросы<br>＋ Органы грудной клетки<br>＋ Лёгкие<br>＋ Средостение<br>＋ Плевра</div><div><b>КТ органов грудной клетки</b><hr>Описание　 ▾<br>Толщина среза <mark>1 мм ▾</mark><br>Контрастирование <mark>нет ▾</mark><br>Ключевой кадр ' +
+  scan +
+  "<strong>Подписать ЭЦП</strong></div></div>";
+$(".stats").innerHTML =
+  bar("Статистика и отчёты") +
+  '<div class="mock"><div>Клинический аудит<br>Качество съёмки<br>Двойное чтение<br>Сроки описаний</div><div>Исследования за месяц　 ▾<div class="chart">' +
+  [45, 77, 52, 84, 66, 34, 29, 53, 76, 90, 80, 87, 43, 31]
+    .map((x) => `<i style="height:${x}%"></i>`)
+    .join("") +
+  "</div>КТ　 /　 МРТ　 /　 Рентген</div></div>";
+$(".patient").innerHTML =
+  bar("Личный кабинет пациента") +
+  '<div class="mock"><div>Выдача результатов<div class="qr">ДЕМО</div>Пин-код　••••<strong>Отправить на e-mail</strong></div><div>КТ органов грудной клетки' +
+  scan +
+  "<strong>Скачать протокол ↓</strong></div></div>";
+const burger = $("#burger"),
+  nav = $("nav");
+function expand(button, on) {
+  button.setAttribute("aria-expanded", on);
+  if (button === burger) nav.classList.toggle("open", on);
+  else button.nextElementSibling.hidden = !on;
+}
+function closeMenus(except) {
+  all('header button[aria-expanded="true"]').forEach((b) => {
+    if (b !== except) expand(b, false);
+  });
+}
+document.addEventListener("click", (e) => {
+  const button = e.target.closest("header button");
+  const open = button?.getAttribute("aria-expanded") === "false";
+  closeMenus(button && button !== burger ? burger : null);
+  if (button) expand(button, open);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    const b =
+      $('.drop button[aria-expanded="true"]') ||
+      $('header button[aria-expanded="true"]');
+    if (b) {
+      expand(b, false);
+      b.focus();
+    }
+  }
+});
+document.addEventListener("focusin", (e) => {
+  if (!e.target.closest("header")) closeMenus();
+  else
+    all(".drop").forEach((d) => {
+      if (!d.contains(e.target)) expand(d.querySelector("button"), false);
+    });
+});
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+function select(group, index) {
+  group.style.setProperty("--pos", index);
+  group
+    .querySelectorAll("button")
+    .forEach((b, i) => b.setAttribute("aria-pressed", i === index));
+}
+all(".rail button").forEach(
+  (b, i) =>
+    (b.onclick = () => {
+      select(b.parentElement, i);
+      all(".screen").forEach((el, j) =>
+        el.classList.toggle("current", j === i),
+      );
+      all(".caption").forEach((el, j) => (el.hidden = j !== i));
+    }),
+);
+$(".rail button").click();
+all(".switch button").forEach(
+  (b, i) =>
+    (b.onclick = () => {
+      select(b.parentElement, i);
+      all(".metric b").forEach((el, j) => {
+        el.textContent = i ? el.dataset.after : el.dataset.before;
+        if (!motion.matches)
+          el.animate(
+            [
+              { opacity: 0, transform: "translateY(8px)" },
+              { opacity: 1, transform: "none" },
+            ],
+            { duration: 350, delay: j * 50, fill: "backwards" },
+          );
+      });
+    }),
+);
+const form = $("form"),
+  success = $("#success");
+all('a[href="#demo-form"]').forEach(
+  (a) =>
+    (a.onclick = () => {
+      success.hidden = true;
+      form.hidden = false;
+      if (a.id === "quote") all("fieldset input").at(-1).checked = true;
+    }),
+);
+all(".fields input").forEach(
+  (input) =>
+    (input.oninput = () => {
+      const value = input.value.trim();
+      let error = "";
+      if (!value) error = "Заполните поле";
+      else if (
+        input.type === "tel" &&
+        (!/^\+?[\d ()-]+$/.test(value) ||
+          !/^\d{10,15}$/.test(value.replace(/\D/g, "")))
+      )
+        error = "Введите телефон с кодом города или оператора";
+      else if (
+        input.type === "email" &&
+        !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)
+      )
+        error = "Проверьте адрес электронной почты";
+      input.setCustomValidity(error);
+    }),
+);
+form.onsubmit = (e) => {
+  e.preventDefault();
+  form.reset();
+  form.hidden = true;
+  success.hidden = false;
+  success.focus();
+};
+const reveal = new IntersectionObserver((entries) => {
+  entries.forEach(({ target, isIntersecting }, i) => {
+    if (!isIntersecting) return;
+    reveal.unobserve(target);
+    if (!motion.matches)
+      target.animate(
+        [
+          { opacity: 0, transform: "translateY(26px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        {
+          duration: 650,
+          delay: Math.min(i, 3) * 80,
+          easing: "ease-out",
+          fill: "backwards",
+        },
+      );
+  });
+});
+all(
+  ".lead, .split article, .stage, .case, .compare, .wide, #registry, form",
+).forEach((el) => reveal.observe(el));
+</script><a href="./index.html" style="position:fixed;bottom:6px;left:6px;z-index:9999;background:white;color:black;border:1px solid #bbb;padding:4px 8px;font:13px Arial">← Все макеты · Editorial</a></body>
+</html>
